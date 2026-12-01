@@ -1102,6 +1102,17 @@ nav > * {
     background-color: var(--color-primary);
 }
 
+/* Work dropdown: last nav item before About, so open it right-aligned
+   and keep each project name on one line */
+.menu li a[href*="design"].has-dropdown + .dropdown {
+    left: auto;
+    right: 0;
+}
+
+.menu li a[href*="design"].has-dropdown + .dropdown a {
+    white-space: nowrap;
+}
+
 /* Simple but creative dividers for Design dropdown */
 .menu li a[href*="design"].has-dropdown + .dropdown li:not(:last-child) {
     position: relative;
