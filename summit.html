@@ -404,13 +404,6 @@
             letter-spacing: -0.01em;
         }
 
-        .summit-intro-copy em {
-            font-family: 'Instrument Serif', serif;
-            font-style: italic;
-            font-size: 1.12em;
-            letter-spacing: 0;
-        }
-
         .summit-brands {
             list-style: none;
             margin: 0;
@@ -420,9 +413,9 @@
 
         .summit-brands li {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             gap: 1.25rem;
-            padding: 1rem 0;
+            padding: 0.9rem 0;
             border-bottom: 1px solid var(--col-border);
             font-size: 1.05rem;
             font-weight: 500;
@@ -436,6 +429,31 @@
             color: var(--col-stone);
             font-weight: 400;
             min-width: 1.5rem;
+        }
+
+        /* Logos sit in a fixed slot so the three different shapes line up. */
+        .summit-brands .logo-slot {
+            flex: 0 0 128px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summit-brands .logo-slot img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+        }
+
+        .summit-brands .logo-slot img.is-wide {
+            max-height: 56px;
+        }
+
+        @media (max-width: 480px) {
+            .summit-brands .logo-slot { flex-basis: 96px; height: 56px; }
+            .summit-brands .logo-slot img.is-wide { max-height: 44px; }
         }
 
         /* ----- Project block ----- */
@@ -599,6 +617,66 @@
             color: var(--col-stone);
         }
 
+        /* Side by side plays one screen at a time: the waiting one dims */
+        .ba-progress {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .ba-progress span {
+            display: block;
+            height: 100%;
+            background: #ffffff;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s linear;
+        }
+
+        .ba-screen .ba-frame,
+        .ba-screen figcaption {
+            transition: opacity 0.5s ease, filter 0.5s ease;
+        }
+
+        .ba-screen.is-waiting .ba-frame {
+            opacity: 0.45;
+            filter: grayscale(0.6);
+        }
+
+        .ba-screen.is-waiting .ba-frame:hover {
+            opacity: 0.7;
+        }
+
+        .ba-screen.is-waiting figcaption {
+            opacity: 0.5;
+        }
+
+        .ba-screen.is-waiting .ba-progress span {
+            transform: scaleX(0) !important;
+        }
+
+        .ba-stage[data-mode="side"] .ba-screen figcaption::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--col-ash);
+            align-self: center;
+            flex: none;
+        }
+
+        .ba-screen.is-playing figcaption::before {
+            background: var(--col-ink);
+            animation: baPulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes baPulse {
+            50% { opacity: 0.3; }
+        }
+
         /* Single-view modes: one big screen, the other hidden */
         .ba-stage[data-mode="before"],
         .ba-stage[data-mode="after"] {
@@ -691,6 +769,7 @@
         @media (prefers-reduced-motion: reduce) {
             .ba-toggle-pill { transition: none; }
             .ba-stage .ba-screen { animation: none !important; }
+            .ba-screen.is-playing figcaption::before { animation: none; }
         }
     </style>
 </head>
@@ -840,11 +919,11 @@
 
     <!-- Intro -->
     <section class="summit-intro">
-        <p class="summit-intro-copy">I run ecommerce and the websites for three golf and lifestyle apparel brands under Summit Golf Brands, from homepage design and launches to the <em>day-to-day</em> of keeping each storefront sharp.</p>
+        <p class="summit-intro-copy">I run ecommerce for Summit Golf Brands, looking after the online stores of three golf and lifestyle apparel labels: the redesigns, the launches, and the everyday upkeep that keeps each one sharp.</p>
         <ul class="summit-brands">
-            <li><span class="idx">01</span>B. Draddy</li>
-            <li><span class="idx">02</span>Zero Restriction</li>
-            <li><span class="idx">03</span>Fairway &amp; Greene</li>
+            <li><span class="idx">01</span><span class="logo-slot"><img src="images/summit/logo-bdraddy.png" alt="" width="560" height="572" loading="lazy" decoding="async"></span>B. Draddy</li>
+            <li><span class="idx">02</span><span class="logo-slot"><img class="is-wide" src="images/summit/logo-zerorestriction.png" alt="" width="640" height="278" loading="lazy" decoding="async"></span>Zero Restriction</li>
+            <li><span class="idx">03</span><span class="logo-slot"><img src="images/summit/logo-fairwaygreene.png" alt="" width="552" height="470" loading="lazy" decoding="async"></span>Fairway &amp; Greene</li>
         </ul>
     </section>
 
@@ -852,7 +931,7 @@
     <section class="summit-work" aria-labelledby="zr-home-title">
         <div class="summit-project-head">
             <div>
-                <p class="summit-project-kicker">Zero Restriction</p>
+                <p class="summit-project-kicker">Zero Restriction <span aria-hidden="true">·</span> Oct 2026</p>
                 <h2 class="summit-project-title" id="zr-home-title">Homepage, <em>before &amp; after</em></h2>
             </div>
             <div class="ba-toggle" role="group" aria-label="Compare homepage versions">
@@ -867,14 +946,16 @@
             <figure class="ba-screen" data-side="before">
                 <div class="ba-frame">
                     <div class="ba-chrome" aria-hidden="true"><i></i><i></i><i></i><span>zerorestriction.com</span></div>
-                    <video class="ba-video" data-src="images/summit/zr-home-before.mp4" poster="images/summit/zr-home-before.jpg" width="1600" height="776" muted loop playsinline preload="none" aria-label="Screen recording of the previous Zero Restriction homepage"></video>
+                    <video class="ba-video" data-src="images/summit/zr-home-before.mp4" poster="images/summit/zr-home-before.jpg" width="1600" height="776" muted playsinline preload="none" aria-label="Screen recording of the previous Zero Restriction homepage"></video>
+                    <div class="ba-progress" aria-hidden="true"><span></span></div>
                 </div>
                 <figcaption>Before <small>Previous homepage</small></figcaption>
             </figure>
             <figure class="ba-screen" data-side="after">
                 <div class="ba-frame">
                     <div class="ba-chrome" aria-hidden="true"><i></i><i></i><i></i><span>zerorestriction.com</span></div>
-                    <video class="ba-video" data-src="images/summit/zr-home-after.mp4" poster="images/summit/zr-home-after.jpg" width="1600" height="776" muted loop playsinline preload="none" aria-label="Screen recording of the redesigned Zero Restriction homepage"></video>
+                    <video class="ba-video" data-src="images/summit/zr-home-after.mp4" poster="images/summit/zr-home-after.jpg" width="1600" height="776" muted playsinline preload="none" aria-label="Screen recording of the redesigned Zero Restriction homepage"></video>
+                    <div class="ba-progress" aria-hidden="true"><span></span></div>
                 </div>
                 <figcaption>After <small>Redesigned homepage</small></figcaption>
             </figure>
@@ -1030,51 +1111,85 @@
         if (!stage || !toggle) return;
         var buttons = Array.prototype.slice.call(toggle.querySelectorAll('button'));
         var pill = toggle.querySelector('.ba-toggle-pill');
-        var videos = Array.prototype.slice.call(stage.querySelectorAll('video.ba-video'));
+        var screens = {};
+        Array.prototype.forEach.call(stage.querySelectorAll('.ba-screen'), function (s) {
+            screens[s.dataset.side] = { el: s, video: s.querySelector('video'), bar: s.querySelector('.ba-progress span') };
+        });
         var narrow = window.matchMedia('(max-width: 860px)');
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
         var inView = false;
+        var mode = 'side';
+        var active = 'before'; // side by side: which screen is playing right now
 
-        function isShown(v) { return v.offsetParent !== null; }
+        function load(v) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } }
+        function play(v) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        function other(side) { return side === 'before' ? 'after' : 'before'; }
 
-        function sync() {
-            videos.forEach(function (v) {
-                if (inView && isShown(v)) {
-                    if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
-                    if (!reduce.matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-                } else if (!v.paused) {
-                    v.pause();
+        // Which screen should be playing: in side-by-side, only the active one;
+        // in Before / After, only the one on show.
+        function current() { return mode === 'side' ? active : mode; }
+
+        function sync(restart) {
+            var cur = current();
+            ['before', 'after'].forEach(function (side) {
+                var s = screens[side], v = s.video;
+                var isCur = side === cur;
+                s.el.classList.toggle('is-playing', mode === 'side' && isCur);
+                s.el.classList.toggle('is-waiting', mode === 'side' && !isCur);
+                // Side by side plays each once then hands over; single views loop.
+                v.loop = mode !== 'side';
+                if (isCur && inView) {
+                    if (restart) { try { v.currentTime = 0; } catch (e) {} }
+                    if (!reduce.matches) play(v); else load(v);
+                } else {
+                    if (!v.paused) v.pause();
+                    if (mode === 'side' && !isCur) { try { if (v.readyState) v.currentTime = 0; } catch (e) {} }
                 }
             });
         }
 
         function movePill() {
-            var active = toggle.querySelector('button[aria-pressed="true"]');
-            if (!active) return;
-            pill.style.width = active.offsetWidth + 'px';
-            pill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+            var btn = toggle.querySelector('button[aria-pressed="true"]');
+            if (!btn) return;
+            pill.style.width = btn.offsetWidth + 'px';
+            pill.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
         }
 
-        function setMode(mode) {
-            if (mode === 'side' && narrow.matches) mode = 'after';
-            stage.setAttribute('data-mode', mode);
-            buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+        function setMode(m) {
+            if (m === 'side' && narrow.matches) m = 'after';
+            mode = m;
+            if (m === 'side') active = 'before';
+            stage.setAttribute('data-mode', m);
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
             movePill();
-            sync();
+            sync(true);
         }
 
         buttons.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
 
-        // Tap a screen to pause / play it
-        videos.forEach(function (v) {
+        ['before', 'after'].forEach(function (side) {
+            var s = screens[side], v = s.video;
             v.style.cursor = 'pointer';
+
+            // When one finishes in side-by-side, the other takes its turn.
+            v.addEventListener('ended', function () {
+                if (mode !== 'side' || active !== side) return;
+                active = other(side);
+                sync(true);
+            });
+
+            v.addEventListener('timeupdate', function () {
+                if (s.bar && v.duration) s.bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
+            });
+
+            // Click the waiting screen to jump to it; click the playing one to pause / resume.
             v.addEventListener('click', function () {
-                if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
-                if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+                if (mode === 'side' && active !== side) { active = side; inView = true; sync(true); return; }
+                if (v.paused) play(v); else v.pause();
             });
         });
 
-        function onNarrow() { if (narrow.matches && stage.getAttribute('data-mode') === 'side') setMode('after'); else { movePill(); sync(); } }
+        function onNarrow() { if (narrow.matches && mode === 'side') setMode('after'); else movePill(); }
         if (narrow.addEventListener) narrow.addEventListener('change', onNarrow); else narrow.addListener(onNarrow);
         window.addEventListener('resize', movePill, { passive: true });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
@@ -1082,8 +1197,8 @@
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {
                 inView = entries[0].isIntersecting;
-                sync();
-            }, { rootMargin: '200px 0px' }).observe(stage);
+                sync(false);
+            }, { rootMargin: '0px 0px -15% 0px' }).observe(stage);
         } else {
             inView = true;
         }
