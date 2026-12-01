@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summit Golf Brands | Work</title>
+    <link rel="icon" type="image/png" href="images/about/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* =========================================
+           COLLECTION PAGE - LIGHT EDITORIAL THEME
+           Warm cream tones with refined typography
+           ========================================= */
+
+        :root {
+            /* Warm, gallery-like whites */
+            --col-cream: #FAF9F6;
+            --col-paper: #F5F4F0;
+            --col-warm-white: #FFFEFA;
+            /* Rich, ink-like darks */
+            --col-ink: #1a1a1a;
+            --col-charcoal: #2d2d2d;
+            --col-graphite: #4a4a4a;
+            /* Muted neutrals */
+            --col-stone: #8a8a8a;
+            --col-ash: #b5b5b5;
+            /* Subtle accent - warm terracotta */
+            --col-accent: #C4785A;
+            --col-accent-light: #D4967C;
+            /* Borders */
+            --col-border: #e8e6e1;
+            --col-border-dark: #d4d2cd;
+        }
+
+        .collection-page {
+            background: var(--col-cream);
+            overflow-x: hidden;
+        }
+
+        /* Navigation - starts transparent, becomes warm white on scroll */
+        .collection-page nav {
+            background: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .collection-page .logo,
+        .collection-page .menu a,
+        .collection-page .has-dropdown::after,
+        .collection-page .menu-toggle span {
+            color: var(--col-ink) !important;
+            transition: color 0.3s ease;
+        }
+
+        .collection-page nav.scrolled {
+            background: rgba(250, 249, 246, 0.92) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            box-shadow: 0 1px 0 var(--col-border);
+        }
+
+        .collection-page nav .menu .dropdown {
+            background: var(--col-warm-white);
+            border: 1px solid var(--col-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .collection-page nav .menu .dropdown a {
+            color: var(--col-graphite) !important;
+        }
+
+        .collection-page nav .menu .dropdown a:hover {
+            color: var(--col-ink) !important;
+            background: var(--col-paper);
+        }
+
+
+        /* =========================================
+           HERO SECTION - REFINED EDITORIAL HEADER
+           ========================================= */
+
+        .collection-hero {
+            position: relative;
+            padding: 7rem 0 0;
+            background: var(--col-cream);
+        }
+
+        .collection-header {
+            max-width: 87.5rem;
+            margin: 0 auto;
+            padding: 0 2.5rem 2rem;
+            border-bottom: 1px solid var(--col-border);
+        }
+
+        /* Title with elegant reveal */
+        .collection-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            color: var(--col-ink);
+            margin: 0 0 1.5rem;
+            overflow: hidden;
+        }
+
+        .collection-title .word {
+            display: inline-block;
+            overflow: hidden;
+            margin-right: 0.2em;
+        }
+
+        .collection-title .word-inner {
+            display: inline-block;
+            transform: translateY(110%);
+            animation: wordReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .collection-title .word:nth-child(1) .word-inner { animation-delay: 0.1s; }
+        .collection-title .word:nth-child(2) .word-inner { animation-delay: 0.2s; }
+
+        @keyframes wordReveal {
+            to { transform: translateY(0); }
+        }
+
+        /* Metadata row - refined spacing */
+        .collection-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .collection-date {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            color: var(--col-stone);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin: 0;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.5s forwards;
+        }
+
+        .collection-count {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            color: var(--col-stone);
+            letter-spacing: 0.02em;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.6s forwards;
+        }
+
+        .collection-count strong {
+            font-weight: 600;
+            color: var(--col-ink);
+            font-size: 1rem;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(0.75rem); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Description below hero */
+        .collection-description {
+            max-width: 87.5rem;
+            margin: 0 auto;
+            padding: 2rem 2.5rem 0;
+            color: var(--col-stone);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           GALLERY - ELEVATED MASONRY
+           ========================================= */
+
+        .collection-gallery {
+            padding: 2.5rem 2rem 8rem;
+            background: var(--col-cream);
+        }
+
+        .collection-grid {
+            columns: 3;
+            column-gap: 1.25rem;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .collection-photo {
+            break-inside: avoid;
+            margin-bottom: 1.25rem;
+            cursor: pointer;
+            border-radius: 3px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .collection-photo.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .collection-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .collection-photo:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .collection-photo:hover img {
+            transform: scale(1.03);
+        }
+
+        /* MacBook videos section styling for light theme */
+        .collection-page .macbook-videos-section {
+            background: var(--col-cream);
+            padding: 3rem 20px;
+        }
+
+        /* =========================================
+           FOOTER - WARM & REFINED
+           ========================================= */
+
+        .collection-page footer {
+            background: var(--col-paper);
+            border-top: 1px solid var(--col-border);
+        }
+
+        .collection-page .footer-content {
+            border-bottom-color: var(--col-border);
+        }
+
+        .collection-page footer h4 {
+            color: var(--col-charcoal);
+        }
+
+        .collection-page footer a {
+            color: var(--col-stone);
+        }
+
+        .collection-page footer a:hover {
+            color: var(--col-ink);
+        }
+
+        .collection-page .footer-bottom p {
+            color: var(--col-stone);
+        }
+
+        /* =========================================
+           LIGHTBOX - CINEMATIC DARK OVERLAY
+           ========================================= */
+
+        .collection-page #lightbox {
+            background: rgba(26, 26, 26, 0.96);
+        }
+
+
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+
+        @media (max-width: 1024px) {
+            .collection-grid {
+                columns: 2;
+                column-gap: 1rem;
+            }
+
+            .collection-photo {
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .collection-hero {
+                padding: 6rem 0 0;
+            }
+
+            .collection-header {
+                padding: 0 1.5rem 1.5rem;
+                text-align: center;
+            }
+
+            .collection-title {
+                font-size: clamp(2.5rem, 11vw, 3.5rem);
+                margin-bottom: 1.25rem;
+            }
+
+            .collection-title .word {
+                margin-right: 0.15em;
+            }
+
+            .collection-meta-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .collection-date {
+                font-size: 0.65rem;
+            }
+
+            .collection-count {
+                font-size: 0.8rem;
+                margin-top: 0.25rem;
+            }
+
+            .collection-description {
+                padding: 1.5rem 1.5rem 0;
+                text-align: center;
+            }
+
+            .collection-gallery {
+                padding: 1.75rem 1.25rem 5rem;
+            }
+
+            .collection-grid {
+                columns: 2;
+                column-gap: 0.75rem;
+            }
+
+            .collection-photo {
+                margin-bottom: 0.75rem;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            .collection-hero {
+                padding: 5.25rem 0 0;
+            }
+
+            .collection-header {
+                padding: 0 1rem 1.25rem;
+            }
+
+            .collection-title {
+                font-size: clamp(2.25rem, 12vw, 3rem);
+                margin-bottom: 1rem;
+            }
+
+            .collection-date {
+                font-size: 0.6rem;
+                letter-spacing: 0.2em;
+            }
+
+            .collection-count {
+                font-size: 0.75rem;
+            }
+
+            .collection-description {
+                padding: 1.25rem 1rem 0;
+            }
+
+            .collection-gallery {
+                padding: 1.25rem 1rem 4rem;
+            }
+
+            .collection-grid {
+                columns: 2;
+                column-gap: 0.5rem;
+            }
+
+            .collection-photo {
+                margin-bottom: 0.5rem;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+            }
+        }
+
+        /* =========================================
+           SUMMIT GOLF BRANDS - intro + before/after
+           ========================================= */
+
+        .collection-title .word:nth-child(3) .word-inner { animation-delay: 0.3s; }
+
+        .summit-intro {
+            max-width: 87.5rem;
+            margin: 0 auto;
+            padding: 2.5rem 2.5rem 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .summit-intro-copy {
+            font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+            line-height: 1.5;
+            color: var(--col-charcoal);
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .summit-intro-copy em {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-size: 1.12em;
+            letter-spacing: 0;
+        }
+
+        .summit-brands {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--col-border);
+        }
+
+        .summit-brands li {
+            display: flex;
+            align-items: baseline;
+            gap: 1.25rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--col-border);
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--col-ink);
+            letter-spacing: -0.01em;
+        }
+
+        .summit-brands .idx {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--col-stone);
+            font-weight: 400;
+            min-width: 1.5rem;
+        }
+
+        /* ----- Project block ----- */
+
+        .summit-work {
+            max-width: 87.5rem;
+            margin: 0 auto;
+            padding: 6rem 2.5rem 8rem;
+        }
+
+        .summit-project-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.75rem;
+        }
+
+        .summit-project-kicker {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--col-stone);
+            margin: 0 0 0.6rem;
+        }
+
+        .summit-project-title {
+            font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+            font-weight: 600;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+            color: var(--col-ink);
+            margin: 0;
+        }
+
+        .summit-project-title em {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: -0.01em;
+        }
+
+        /* Segmented control */
+        .ba-toggle {
+            display: inline-flex;
+            position: relative;
+            padding: 4px;
+            border-radius: 999px;
+            background: var(--col-paper);
+            border: 1px solid var(--col-border);
+        }
+
+        .ba-toggle button {
+            position: relative;
+            z-index: 1;
+            appearance: none;
+            border: 0;
+            background: transparent;
+            font: inherit;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--col-graphite);
+            padding: 0.6rem 1.15rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .ba-toggle button[aria-pressed="true"] {
+            color: var(--col-warm-white);
+        }
+
+        .ba-toggle button:focus-visible {
+            outline: 2px solid var(--col-ink);
+            outline-offset: 2px;
+        }
+
+        .ba-toggle-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 0;
+            width: 0;
+            border-radius: 999px;
+            background: var(--col-ink);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Stage: both screens always in the DOM; mode decides layout */
+        .ba-stage {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .ba-screen {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .ba-frame {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0f0f10;
+            border: 1px solid var(--col-border-dark);
+            box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.25);
+        }
+
+        .ba-chrome {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 30px;
+            padding: 0 12px;
+            background: #1c1c1e;
+        }
+
+        .ba-chrome i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #3a3a3c;
+        }
+
+        .ba-chrome span {
+            margin-left: 10px;
+            font-size: 0.65rem;
+            letter-spacing: 0.04em;
+            color: #8e8e93;
+            font-style: normal;
+        }
+
+        .ba-frame video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1600 / 776;
+            object-fit: cover;
+            background: #0f0f10;
+        }
+
+        .ba-screen figcaption {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--col-ink);
+        }
+
+        .ba-screen figcaption small {
+            font-size: 0.8rem;
+            letter-spacing: 0.01em;
+            text-transform: none;
+            color: var(--col-stone);
+        }
+
+        /* Single-view modes: one big screen, the other hidden */
+        .ba-stage[data-mode="before"],
+        .ba-stage[data-mode="after"] {
+            grid-template-columns: 1fr;
+        }
+
+        .ba-stage[data-mode="before"] .ba-screen[data-side="after"],
+        .ba-stage[data-mode="after"] .ba-screen[data-side="before"] {
+            display: none;
+        }
+
+        .ba-stage[data-mode="before"] .ba-screen,
+        .ba-stage[data-mode="after"] .ba-screen {
+            animation: baFade 0.5s ease;
+        }
+
+        @keyframes baFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* What changed */
+        .summit-notes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2.5rem;
+            margin: 3.5rem 0 0;
+            padding: 2rem 0 0;
+            border-top: 1px solid var(--col-border);
+            list-style: none;
+        }
+
+        .summit-notes h4 {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: var(--col-ink);
+            margin: 0 0 0.6rem;
+        }
+
+        .summit-notes p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--col-graphite);
+        }
+
+        @media (max-width: 1024px) {
+            .summit-intro {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        /* Phones/tablets: side-by-side is too small to read, so drop that option */
+        @media (max-width: 860px) {
+            .ba-toggle [data-mode="side"] { display: none; }
+            .ba-stage[data-mode="side"] { grid-template-columns: 1fr; }
+            .ba-stage[data-mode="side"] .ba-screen[data-side="before"] { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .summit-intro {
+                padding: 1.75rem 1.5rem 0;
+            }
+
+            .summit-work {
+                padding: 4rem 1.25rem 5rem;
+            }
+
+            .summit-project-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.25rem;
+            }
+
+            .ba-frame { border-radius: 8px; }
+            .ba-chrome { height: 22px; padding: 0 9px; gap: 5px; }
+            .ba-chrome i { width: 7px; height: 7px; }
+            .ba-chrome span { display: none; }
+
+            .summit-notes {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 2.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ba-toggle-pill { transition: none; }
+            .ba-stage .ba-screen { animation: none !important; }
+        }
+    </style>
+</head>
+<body class="collection-page">
+
+
+    <nav>
+        <a href="index.html" class="logo">GRANT luther</a>
+        <button class="menu-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="photography.html" class="has-dropdown">Photography</a>
+                <ul class="dropdown">
+                    <li class="dropdown-section-header">USA</li>
+                    <li><a href="nyc.html">New York City</a></li>
+                    <li><a href="colorado.html">Colorado</a></li>
+                    <li><a href="nj.html">New Jersey</a></li>
+                    <li><a href="san francisco.html">San Francisco</a></li>
+                    <li class="dropdown-divider"></li>
+                    <li class="dropdown-section-header">International</li>
+                    <li><a href="singapore.html">Singapore</a></li>
+                    <li><a href="thailand.html">Thailand</a></li>
+                    <li><a href="greece.html">Greece</a></li>
+                    <li><a href="copenhagen.html">Copenhagen</a></li>
+                    <li><a href="croatia.html">Croatia</a></li>
+                    <li><a href="spain.html">Spain</a></li>
+                    <li><a href="lisbon.html">Lisbon</a></li>
+                    <li><a href="ecuador.html">Ecuador</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="design.html" class="has-dropdown">Design</a>
+                <ul class="dropdown">
+                    <li><a href="summit.html">Summit Golf Brands</a></li>
+                    <li><a href="livgolf.html">LIV Golf</a></li>
+                    <li><a href="gazelle.html">Gazelle Group</a></li>
+                    <li><a href="mls.html">Major League Soccer</a></li>
+                    <li><a href="independent.html">Independent Work</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="mobile-menu-close" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <div class="mobile-dropdown-toggle">Photography</div>
+                <ul class="mobile-dropdown">
+                    <li class="dropdown-section-header">USA</li>
+                    <li><a href="nyc.html">New York City</a></li>
+                    <li><a href="colorado.html">Colorado</a></li>
+                    <li><a href="nj.html">New Jersey</a></li>
+                    <li><a href="san francisco.html">San Francisco</a></li>
+                    <li class="dropdown-section-header">International</li>
+                    <li><a href="singapore.html">Singapore</a></li>
+                    <li><a href="thailand.html">Thailand</a></li>
+                    <li><a href="greece.html">Greece</a></li>
+                    <li><a href="copenhagen.html">Copenhagen</a></li>
+                    <li><a href="croatia.html">Croatia</a></li>
+                    <li><a href="spain.html">Spain</a></li>
+                    <li><a href="lisbon.html">Lisbon</a></li>
+                    <li><a href="ecuador.html">Ecuador</a></li>
+                </ul>
+            </li>
+            <li>
+                <div class="mobile-dropdown-toggle">Design</div>
+                <ul class="mobile-dropdown">
+                    <li><a href="summit.html">Summit Golf Brands</a></li>
+                    <li><a href="livgolf.html">LIV Golf</a></li>
+                    <li><a href="gazelle.html">Gazelle Group</a></li>
+                    <li><a href="mls.html">Major League Soccer</a></li>
+                    <li><a href="independent.html">Independent Work</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="mobile-menu-footer">
+            <div class="mobile-menu-strip" aria-hidden="true">
+                <div class="mobile-menu-strip-track">
+                    <img src="images/menu/croatia-18.jpg" alt="" width="320" height="239" loading="lazy" decoding="async">
+                    <img src="images/menu/greece-12.jpg" alt="" width="320" height="136" loading="lazy" decoding="async">
+                    <img src="images/menu/nyc-2.jpg" alt="" width="320" height="213" loading="lazy" decoding="async">
+                    <img src="images/menu/nj-7.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+                    <img src="images/menu/lisbon-24.jpg" alt="" width="320" height="213" loading="lazy" decoding="async">
+                    <img src="images/menu/colorado-23.jpg" alt="" width="320" height="106" loading="lazy" decoding="async">
+                    <img src="images/menu/croatia-18.jpg" alt="" width="320" height="239" loading="lazy" decoding="async">
+                    <img src="images/menu/greece-12.jpg" alt="" width="320" height="136" loading="lazy" decoding="async">
+                    <img src="images/menu/nyc-2.jpg" alt="" width="320" height="213" loading="lazy" decoding="async">
+                    <img src="images/menu/nj-7.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+                    <img src="images/menu/lisbon-24.jpg" alt="" width="320" height="213" loading="lazy" decoding="async">
+                    <img src="images/menu/colorado-23.jpg" alt="" width="320" height="106" loading="lazy" decoding="async">
+                </div>
+            </div>
+            <div class="mobile-menu-contact">
+                <a href="mailto:grantluther10@gmail.com" class="mobile-menu-email">Get in touch <span aria-hidden="true">→</span></a>
+                <div class="mobile-menu-social">
+                    <a href="https://instagram.com/grant.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="mobile-social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/grantluther/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="mobile-social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="collection-hero">
+        <div class="collection-header">
+            <h1 class="collection-title">
+                <span class="word"><span class="word-inner">Summit</span></span>
+                <span class="word"><span class="word-inner">Golf</span></span>
+                <span class="word"><span class="word-inner">Brands</span></span>
+            </h1>
+            <div class="collection-meta-row">
+                <p class="collection-date">2026 — Present</p>
+                <p class="collection-count"><strong>3</strong> brands</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="summit-intro">
+        <p class="summit-intro-copy">I run ecommerce and the websites for three golf and lifestyle apparel brands under Summit Golf Brands, from homepage design and launches to the <em>day-to-day</em> of keeping each storefront sharp.</p>
+        <ul class="summit-brands">
+            <li><span class="idx">01</span>B. Draddy</li>
+            <li><span class="idx">02</span>Zero Restriction</li>
+            <li><span class="idx">03</span>Fairway &amp; Greene</li>
+        </ul>
+    </section>
+
+    <!-- Work: Zero Restriction homepage -->
+    <section class="summit-work" aria-labelledby="zr-home-title">
+        <div class="summit-project-head">
+            <div>
+                <p class="summit-project-kicker">Zero Restriction</p>
+                <h2 class="summit-project-title" id="zr-home-title">Homepage, <em>before &amp; after</em></h2>
+            </div>
+            <div class="ba-toggle" role="group" aria-label="Compare homepage versions">
+                <span class="ba-toggle-pill" aria-hidden="true"></span>
+                <button type="button" data-mode="side" aria-pressed="true">Side by side</button>
+                <button type="button" data-mode="before" aria-pressed="false">Before</button>
+                <button type="button" data-mode="after" aria-pressed="false">After</button>
+            </div>
+        </div>
+
+        <div class="ba-stage" data-mode="side">
+            <figure class="ba-screen" data-side="before">
+                <div class="ba-frame">
+                    <div class="ba-chrome" aria-hidden="true"><i></i><i></i><i></i><span>zerorestriction.com</span></div>
+                    <video class="ba-video" data-src="images/summit/zr-home-before.mp4" poster="images/summit/zr-home-before.jpg" width="1600" height="776" muted loop playsinline preload="none" aria-label="Screen recording of the previous Zero Restriction homepage"></video>
+                </div>
+                <figcaption>Before <small>Previous homepage</small></figcaption>
+            </figure>
+            <figure class="ba-screen" data-side="after">
+                <div class="ba-frame">
+                    <div class="ba-chrome" aria-hidden="true"><i></i><i></i><i></i><span>zerorestriction.com</span></div>
+                    <video class="ba-video" data-src="images/summit/zr-home-after.mp4" poster="images/summit/zr-home-after.jpg" width="1600" height="776" muted loop playsinline preload="none" aria-label="Screen recording of the redesigned Zero Restriction homepage"></video>
+                </div>
+                <figcaption>After <small>Redesigned homepage</small></figcaption>
+            </figure>
+        </div>
+
+        <ul class="summit-notes">
+            <li>
+                <h4>Motion-led hero</h4>
+                <p>A static banner became a full-bleed video hero with one clear headline and two direct paths: Shop Men and Shop Women.</p>
+            </li>
+            <li>
+                <h4>Navigation up front</h4>
+                <p>Gift Guide, Men, Women, Technology and Collegiate now sit in a floating header instead of being tucked behind icons.</p>
+            </li>
+            <li>
+                <h4>Shoppable sooner</h4>
+                <p>Product carousels with color swatches, badges and reviews bring the catalog onto the homepage, broken up by editorial campaign moments.</p>
+            </li>
+        </ul>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="photography.html">Photography</a></li>
+                    <li><a href="design.html">Design</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section footer-photography">
+                <h4>Photography</h4>
+                <ul>
+                    <li><a href="nyc.html">New York City</a></li>
+                    <li><a href="san francisco.html">San Francisco</a></li>
+                    <li><a href="colorado.html">Colorado</a></li>
+                    <li><a href="singapore.html">Singapore</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Design</h4>
+                <ul>
+                    <li><a href="summit.html">Summit Golf Brands</a></li>
+                    <li><a href="livgolf.html">LIV Golf</a></li>
+                    <li><a href="gazelle.html">Gazelle Group</a></li>
+                    <li><a href="mls.html">Major League Soccer</a></li>
+                    <li><a href="independent.html">Independent Work</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Grant Luther. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileOverlay = document.querySelector('.mobile-menu-overlay');
+        const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+        
+        function toggleMobileMenu() {
+            menuToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        const mobileMenuClose = document.querySelector('.mobile-menu-close');
+        
+        if (menuToggle) menuToggle.addEventListener('click', toggleMobileMenu);
+        if (mobileOverlay) mobileOverlay.addEventListener('click', toggleMobileMenu);
+        if (mobileMenuClose) mobileMenuClose.addEventListener('click', toggleMobileMenu);
+        
+        mobileDropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const dropdown = this.nextElementSibling;
+                const isActive = dropdown.classList.contains('active');
+                document.querySelectorAll('.mobile-dropdown').forEach(dd => dd.classList.remove('active'));
+                document.querySelectorAll('.mobile-dropdown-toggle').forEach(t => t.classList.remove('active'));
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+<script>
+    // Theme Toggle Functionality
+    (function() {
+        // Get theme from localStorage or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        
+        // Update switch position based on theme
+        function updateSwitchPosition(theme) {
+            const switches = document.querySelectorAll('.light-switch');
+            switches.forEach(switchEl => {
+                const thumb = switchEl.querySelector('.switch-thumb');
+                if (theme === 'dark') {
+                    thumb.style.transform = 'translateX(24px)';
+                } else {
+                    thumb.style.transform = 'translateX(0)';
+                }
+            });
+        }
+        
+        // Initialize switch position
+        updateSwitchPosition(currentTheme);
+        
+        // Toggle theme function
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateSwitchPosition(newTheme);
+        }
+        
+        // Add event listeners to both switches
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        
+        if (themeToggle) {
+            themeToggle.addEventListener('click', toggleTheme);
+        }
+        
+        if (mobileThemeToggle) {
+            mobileThemeToggle.addEventListener('click', toggleTheme);
+        }
+    })();
+</script>
+
+    <!-- Nav Scroll -->
+    <script>
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 100);
+        }, { passive: true });
+    </script>
+
+    <!-- Before / After comparison -->
+    <script>
+    (function () {
+        var stage = document.querySelector('.ba-stage');
+        var toggle = document.querySelector('.ba-toggle');
+        if (!stage || !toggle) return;
+        var buttons = Array.prototype.slice.call(toggle.querySelectorAll('button'));
+        var pill = toggle.querySelector('.ba-toggle-pill');
+        var videos = Array.prototype.slice.call(stage.querySelectorAll('video.ba-video'));
+        var narrow = window.matchMedia('(max-width: 860px)');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var inView = false;
+
+        function isShown(v) { return v.offsetParent !== null; }
+
+        function sync() {
+            videos.forEach(function (v) {
+                if (inView && isShown(v)) {
+                    if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+                    if (!reduce.matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+                } else if (!v.paused) {
+                    v.pause();
+                }
+            });
+        }
+
+        function movePill() {
+            var active = toggle.querySelector('button[aria-pressed="true"]');
+            if (!active) return;
+            pill.style.width = active.offsetWidth + 'px';
+            pill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+        }
+
+        function setMode(mode) {
+            if (mode === 'side' && narrow.matches) mode = 'after';
+            stage.setAttribute('data-mode', mode);
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+            movePill();
+            sync();
+        }
+
+        buttons.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+
+        // Tap a screen to pause / play it
+        videos.forEach(function (v) {
+            v.style.cursor = 'pointer';
+            v.addEventListener('click', function () {
+                if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+                if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+            });
+        });
+
+        function onNarrow() { if (narrow.matches && stage.getAttribute('data-mode') === 'side') setMode('after'); else { movePill(); sync(); } }
+        if (narrow.addEventListener) narrow.addEventListener('change', onNarrow); else narrow.addListener(onNarrow);
+        window.addEventListener('resize', movePill, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                inView = entries[0].isIntersecting;
+                sync();
+            }, { rootMargin: '200px 0px' }).observe(stage);
+        } else {
+            inView = true;
+        }
+
+        setMode(narrow.matches ? 'after' : 'side');
+    })();
+    </script>
+</body>
+</html>
