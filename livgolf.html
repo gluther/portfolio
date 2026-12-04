@@ -839,6 +839,82 @@
         @media (max-width: 768px) {
             .cs-extra { margin-top: 1.75rem; padding-top: 1.25rem; }
         }
+        /* What I did: plain grid on desktop, tap-to-open list on phones */
+        .cs-role-toggle {
+            all: unset;
+            display: block;
+            font: inherit;
+            color: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            pointer-events: none;
+        }
+
+        .cs-role-icon { display: none; }
+
+        @media (max-width: 640px) {
+            .cs-role {
+                gap: 0;
+                padding-top: 0;
+            }
+
+            .cs-role li {
+                border-bottom: 1px solid var(--col-border);
+            }
+
+            .cs-role h3 { margin: 0; }
+
+            .cs-role-toggle {
+                pointer-events: auto;
+                cursor: pointer;
+                box-sizing: border-box;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 1.1rem 0;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            .cs-role-toggle:focus-visible {
+                outline: 2px solid var(--col-ink);
+                outline-offset: 2px;
+            }
+
+            .cs-role-icon {
+                display: block;
+                position: relative;
+                flex: none;
+                width: 11px;
+                height: 11px;
+            }
+
+            .cs-role-icon::before,
+            .cs-role-icon::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 5px;
+                width: 11px;
+                height: 1px;
+                background: currentColor;
+                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .cs-role-icon::after { transform: rotate(90deg); }
+            .cs-role-toggle[aria-expanded="true"] .cs-role-icon::after { transform: rotate(0deg); }
+
+            .cs-role.is-collapsible p {
+                display: none;
+                padding: 0 0 1.25rem;
+            }
+
+            .cs-role.is-collapsible li.is-open p {
+                display: block;
+                animation: csFade 0.35s ease;
+            }
+        }
     </style>
 </head>
 <body class="collection-page">
@@ -1018,29 +1094,29 @@
             </div>
         </div>
         <ul class="cs-role">
-            <li>
-                <h3>Team ecommerce lead</h3>
-                <p>Primary ecommerce contact for all 13 teams, keeping team and league brands aligned across every product fans could buy.</p>
+            <li class="is-open">
+                <h3><button type="button" class="cs-role-toggle" aria-expanded="true" aria-controls="role-0">Team ecommerce lead<span class="cs-role-icon" aria-hidden="true"></span></button></h3>
+                <p id="role-0">Primary ecommerce contact for all 13 teams, keeping team and league brands aligned across every product fans could buy.</p>
             </li>
             <li>
-                <h3>Apparel partnerships</h3>
-                <p>Managed team deals with Reebok, Greyson, Under Armour, Castore and Swannies, curating a distinct collection for each team.</p>
+                <h3><button type="button" class="cs-role-toggle" aria-expanded="false" aria-controls="role-1">Apparel partnerships<span class="cs-role-icon" aria-hidden="true"></span></button></h3>
+                <p id="role-1">Managed team deals with Reebok, Greyson, Under Armour, Castore and Swannies, curating a distinct collection for each team.</p>
             </li>
             <li>
-                <h3>Shopify &amp; UX</h3>
-                <p>Helped build and optimize shop.livgolf.com, managing products, collections and custom team landing pages in Shopify.</p>
+                <h3><button type="button" class="cs-role-toggle" aria-expanded="false" aria-controls="role-2">Shopify &amp; UX<span class="cs-role-icon" aria-hidden="true"></span></button></h3>
+                <p id="role-2">Helped build and optimize shop.livgolf.com, managing products, collections and custom team landing pages in Shopify.</p>
             </li>
             <li>
-                <h3>Crushers GC × Reebok</h3>
-                <p>Led the launch with Bryson DeChambeau's team, coordinating promotion and inventory across online and live events.</p>
+                <h3><button type="button" class="cs-role-toggle" aria-expanded="false" aria-controls="role-3">Crushers GC × Reebok<span class="cs-role-icon" aria-hidden="true"></span></button></h3>
+                <p id="role-3">Led the launch with Bryson DeChambeau's team, coordinating promotion and inventory across online and live events.</p>
             </li>
             <li>
-                <h3>Omnichannel retail</h3>
-                <p>Ran inventory and merchandising for 26 global events, keeping on-site and online stock in sync.</p>
+                <h3><button type="button" class="cs-role-toggle" aria-expanded="false" aria-controls="role-4">Omnichannel retail<span class="cs-role-icon" aria-hidden="true"></span></button></h3>
+                <p id="role-4">Ran inventory and merchandising for 26 global events, keeping on-site and online stock in sync.</p>
             </li>
             <li>
-                <h3>Design</h3>
-                <p>Created campaign banners, product mockups and retail artwork in Photoshop and Illustrator.</p>
+                <h3><button type="button" class="cs-role-toggle" aria-expanded="false" aria-controls="role-5">Design<span class="cs-role-icon" aria-hidden="true"></span></button></h3>
+                <p id="role-5">Created campaign banners, product mockups and retail artwork in Photoshop and Illustrator.</p>
             </li>
         </ul>
     </section>
@@ -1490,6 +1566,30 @@
         window.addEventListener('scroll', () => {
             nav.classList.toggle('scrolled', window.scrollY > 100);
         }, { passive: true });
+    </script>
+
+    <!-- What I did: tap a heading to open it on phones -->
+    <script>
+    (function () {
+        var list = document.querySelector('.cs-role');
+        if (!list) return;
+        list.classList.add('is-collapsible');
+        var toggles = list.querySelectorAll('.cs-role-toggle');
+        var phone = window.matchMedia('(max-width: 640px)');
+        // On wider screens everything is already open, so keep the buttons out of the tab order.
+        function setTabStops() {
+            Array.prototype.forEach.call(toggles, function (b) { b.tabIndex = phone.matches ? 0 : -1; });
+        }
+        setTabStops();
+        if (phone.addEventListener) phone.addEventListener('change', setTabStops);
+        Array.prototype.forEach.call(toggles, function (b) {
+            b.addEventListener('click', function () {
+                var open = b.getAttribute('aria-expanded') !== 'true';
+                b.setAttribute('aria-expanded', String(open));
+                b.closest('li').classList.toggle('is-open', open);
+            });
+        });
+    })();
     </script>
 
     <!-- Tabbed viewers: one recording at a time -->
