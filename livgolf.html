@@ -709,7 +709,7 @@
             .cs-tabs::-webkit-scrollbar { display: none; }
 
             .cs-tabs button {
-                padding: 0.55rem 0.8rem;
+                padding: 0.55rem 0.7rem;
                 letter-spacing: 0.12em;
                 font-size: 0.66rem;
             }
@@ -739,6 +739,35 @@
         @media (prefers-reduced-motion: reduce) {
             .cs-tabs-pill { transition: none; }
             .cs-piece.is-entering { animation: none; }
+        }
+
+        /* Partnership screenshots: plain rounded images, no browser frame */
+        .cs-shot {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 14rem);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 12px;
+            border: 1px solid var(--col-border-dark);
+            box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.25);
+        }
+
+        .cs-viewer--images {
+            max-width: none;
+        }
+
+        .cs-lede {
+            max-width: 46rem;
+            margin: -0.5rem 0 1.75rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--col-graphite);
+        }
+
+        @media (max-width: 768px) {
+            .cs-shot { border-radius: 8px; }
         }
     </style>
 </head>
@@ -1001,6 +1030,62 @@
                     <h3>Gift Guide 2025</h3>
                     <span class="kind">Holiday campaign</span>
                     <p>Holiday gift guide with quick paths for him, for her and under $50, broken up by product spotlights and lifestyle photography.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Team partnerships: editorial sections from collection pages -->
+    <section class="cs-work" id="partners" aria-labelledby="partners-title">
+        <div class="cs-head">
+            <div>
+                <p class="cs-kicker">Team collection pages</p>
+                <h2 class="cs-title" id="partners-title">Apparel partnerships</h2>
+            </div>
+            <div class="cs-tabs" role="tablist" aria-label="Choose a partnership">
+                <span class="cs-tabs-pill" aria-hidden="true"></span>
+                <button type="button" role="tab" id="ptab-0" aria-controls="partner-0" aria-selected="true">Crushers</button>
+                <button type="button" role="tab" id="ptab-1" aria-controls="partner-1" aria-selected="false" tabindex="-1">Legion</button>
+                <button type="button" role="tab" id="ptab-2" aria-controls="partner-2" aria-selected="false" tabindex="-1">RangeGoats</button>
+                <button type="button" role="tab" id="ptab-3" aria-controls="partner-3" aria-selected="false" tabindex="-1">Ripper</button>
+            </div>
+        </div>
+        <p class="cs-lede">I added an editorial section to the bottom of each team's collection page to tell the story behind its apparel partner.</p>
+        <div class="cs-viewer cs-viewer--images">
+            <figure class="cs-piece" id="partner-0" role="tabpanel" aria-labelledby="ptab-0">
+                <img class="cs-shot" src="images/livgolf/liv-collab-crushers.jpg" alt="Crushers GC × Reebok editorial section from the team's collection page" width="1600" height="422" decoding="async">
+                <figcaption>
+                    <span class="count">01 / 04</span>
+                    <h3>Crushers GC × Reebok</h3>
+                    <span class="kind">Team collection</span>
+                    <p>Reebok's partnership with Bryson DeChambeau's team, introduced with both crests over the team's gold-and-navy artwork.</p>
+                </figcaption>
+            </figure>
+            <figure class="cs-piece" id="partner-1" role="tabpanel" aria-labelledby="ptab-1" hidden>
+                <img class="cs-shot" src="images/livgolf/liv-collab-legion.jpg" alt="Legion XIII × Greyson editorial section from the team's collection page" width="1600" height="716" loading="lazy" decoding="async">
+                <figcaption>
+                    <span class="count">02 / 04</span>
+                    <h3>Legion XIII × Greyson</h3>
+                    <span class="kind">Team collection</span>
+                    <p>Greyson's collection for Jon Rahm's team, set against Legion XIII's magenta brand graphics with a swing video alongside.</p>
+                </figcaption>
+            </figure>
+            <figure class="cs-piece" id="partner-2" role="tabpanel" aria-labelledby="ptab-2" hidden>
+                <img class="cs-shot" src="images/livgolf/liv-collab-rangegoats.jpg" alt="RangeGoats GC × Swannies editorial section from the team's collection page" width="1600" height="984" loading="lazy" decoding="async">
+                <figcaption>
+                    <span class="count">03 / 04</span>
+                    <h3>RangeGoats GC × Swannies</h3>
+                    <span class="kind">Team collection</span>
+                    <p>Swannies' custom apparel for the RangeGoats, leaning into the team's playful goat artwork and pink kit.</p>
+                </figcaption>
+            </figure>
+            <figure class="cs-piece" id="partner-3" role="tabpanel" aria-labelledby="ptab-3" hidden>
+                <img class="cs-shot" src="images/livgolf/liv-collab-ripper.jpg" alt="Ripper GC × Greyson editorial section from the team's collection page" width="1600" height="986" loading="lazy" decoding="async">
+                <figcaption>
+                    <span class="count">04 / 04</span>
+                    <h3>Ripper GC × Greyson</h3>
+                    <span class="kind">Team collection</span>
+                    <p>Greyson's collection for the Australian team, in Ripper's maroon with a lifestyle video of the players.</p>
                 </figcaption>
             </figure>
         </div>
@@ -1329,11 +1414,11 @@
     <!-- Page viewer: one recording at a time, then on to the next -->
     <script>
     (function () {
-        var tabs = Array.prototype.slice.call(document.querySelectorAll('.cs-tabs [role="tab"]'));
-        var pieces = Array.prototype.slice.call(document.querySelectorAll('.cs-piece'));
-        var tablist = document.querySelector('.cs-tabs');
-        var pill = document.querySelector('.cs-tabs-pill');
-        var viewer = document.querySelector('.cs-viewer');
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('#pages .cs-tabs [role="tab"]'));
+        var pieces = Array.prototype.slice.call(document.querySelectorAll('#pages .cs-piece'));
+        var tablist = document.querySelector('#pages .cs-tabs');
+        var pill = document.querySelector('#pages .cs-tabs-pill');
+        var viewer = document.querySelector('#pages .cs-viewer');
         if (!tabs.length || !pieces.length || !viewer) return;
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
         var inView = false;
@@ -1418,6 +1503,54 @@
 
         movePill();
         sync();
+    })();
+    </script>
+
+    <!-- Partnership tabs (images only) -->
+    <script>
+    (function () {
+        var root = document.getElementById('partners');
+        if (!root) return;
+        var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+        var panels = Array.prototype.slice.call(root.querySelectorAll('.cs-piece'));
+        var tablist = root.querySelector('.cs-tabs');
+        var pill = root.querySelector('.cs-tabs-pill');
+        var active = 0;
+
+        function movePill() {
+            var t = tabs[active];
+            pill.style.width = t.offsetWidth + 'px';
+            pill.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+        }
+
+        function show(i, focusTab) {
+            active = i;
+            tabs.forEach(function (t, j) {
+                t.setAttribute('aria-selected', String(j === i));
+                t.tabIndex = j === i ? 0 : -1;
+            });
+            panels.forEach(function (p, j) {
+                p.hidden = j !== i;
+                p.classList.toggle('is-entering', j === i);
+            });
+            if (focusTab) tabs[i].focus();
+            tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            movePill();
+        }
+
+        tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+        tablist.addEventListener('keydown', function (e) {
+            var n = tabs.length, next = null;
+            if (e.key === 'ArrowRight') next = (active + 1) % n;
+            else if (e.key === 'ArrowLeft') next = (active - 1 + n) % n;
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = n - 1;
+            if (next !== null) { e.preventDefault(); show(next, true); }
+        });
+
+        window.addEventListener('resize', movePill, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+        movePill();
     })();
     </script>
 
