@@ -776,17 +776,19 @@
             align-items: center;
         }
 
+        .cs-stats li.has-teams { row-gap: 0.45rem; }
+
+        /* Logos sit right after the label, wrapping under it when space runs out */
         .cs-teams {
-            flex-basis: 100%;
             display: flex;
             flex-wrap: wrap;
-            gap: 2px;
-            padding: 0.35rem 0 0 calc(2.75rem + 1.25rem - 4px);
+            gap: 1px;
+            margin-left: -0.5rem;
         }
 
         .cs-teams img {
-            width: 30px;
-            height: 30px;
+            width: 26px;
+            height: 26px;
             filter: brightness(0);
             opacity: 0.78;
             transition: opacity 0.2s ease;
@@ -811,8 +813,31 @@
 
         @media (max-width: 768px) {
             .cs-pair { grid-template-columns: 1fr; gap: 0.75rem; }
-            .cs-teams { padding-left: 0; gap: 1px; }
+            .cs-teams { margin-left: -3px; gap: 1px; }
             .cs-teams img { width: 24px; height: 24px; }
+        }
+        /* Partner tab: the team editorial sits under the launch page */
+        .cs-extra {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--col-border);
+        }
+
+        .cs-extra-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--col-stone);
+            margin: 0 0 1rem;
+        }
+
+        .cs-extra .cs-shot {
+            width: 100%;
+            max-height: none;
+        }
+
+        @media (max-width: 768px) {
+            .cs-extra { margin-top: 1.75rem; padding-top: 1.25rem; }
         }
     </style>
 </head>
@@ -994,8 +1019,8 @@
         </div>
         <ul class="cs-role">
             <li>
-                <h3>Team retail lead</h3>
-                <p>Primary retail contact for all 13 teams, keeping team and league brands aligned on everything fans could buy.</p>
+                <h3>Team eCommerce lead</h3>
+                <p>Primary eCommerce contact for all 13 teams, keeping team and league brands aligned on everything fans could buy.</p>
             </li>
             <li>
                 <h3>Apparel partnerships</h3>
@@ -1020,142 +1045,128 @@
         </ul>
     </section>
 
-    <!-- Pages: one at a time -->
-    <section class="cs-work" id="pages" aria-labelledby="pages-title">
+    <!-- The store: homepage takeovers and team pages -->
+    <section class="cs-work" id="store" aria-labelledby="store-title">
         <div class="cs-head">
             <div>
                 <p class="cs-kicker">shop.livgolf.com</p>
-                <h2 class="cs-title" id="pages-title">Launches &amp; landing pages</h2>
+                <h2 class="cs-title" id="store-title">Homepage &amp; team pages</h2>
             </div>
             <div class="cs-tabs" role="tablist" aria-label="Choose a page">
                 <span class="cs-tabs-pill" aria-hidden="true"></span>
-                <button type="button" role="tab" id="tab-0" aria-controls="piece-0" aria-selected="true">Reebok</button>
-                <button type="button" role="tab" id="tab-1" aria-controls="piece-1" aria-selected="false" tabindex="-1">Legion</button>
-                <button type="button" role="tab" id="tab-2" aria-controls="piece-2" aria-selected="false" tabindex="-1">Riyadh</button>
-                <button type="button" role="tab" id="tab-3" aria-controls="piece-3" aria-selected="false" tabindex="-1">Greyson</button>
-                <button type="button" role="tab" id="tab-4" aria-controls="piece-4" aria-selected="false" tabindex="-1">Malbon</button>
+                <button type="button" role="tab" id="stab-0" aria-controls="store-0" aria-selected="true">Homepage</button>
+                <button type="button" role="tab" id="stab-1" aria-controls="store-1" aria-selected="false" tabindex="-1">Team pages</button>
             </div>
         </div>
 
         <div class="cs-viewer">
-            <figure class="cs-piece" id="piece-0" role="tabpanel" aria-labelledby="tab-0">
+            <figure class="cs-piece" id="store-0" role="tabpanel" aria-labelledby="stab-0">
                 <div class="cs-frame">
-                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com/blogs/collaborations/crushers-gc-x-reebok</span></div>
-                    <video data-src="images/livgolf/liv-reebok.mp4" poster="images/livgolf/liv-reebok.jpg" width="1600" height="776" muted playsinline preload="none" aria-label="Screen recording of the Crushers GC x Reebok page"></video>
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
+                    <video data-src="images/livgolf/liv-riyadh.mp4" poster="images/livgolf/liv-riyadh.jpg" width="1600" height="786" muted playsinline preload="none" aria-label="Screen recording of the LIV Golf Riyadh homepage takeover"></video>
                     <div class="cs-progress" aria-hidden="true"><span></span></div>
                 </div>
                 <figcaption>
-                    <span class="count">01 / 05</span>
-                    <h3>Crushers GC × Reebok</h3>
-                    <span class="kind">Collab page</span>
-                    <p>Landing page for Reebok's return to golf as Bryson DeChambeau's apparel partner. Crushers GC sales did $340k in launch week alone.</p>
+                    <span class="count">01 / 02</span>
+                    <h3>Homepage</h3>
+                    <span class="kind">Event takeovers</span>
+                    <p>I created and led a homepage takeover strategy for every event on the LIV schedule. Each takeover turned the homepage into an event-specific destination, pairing storytelling with targeted shop paths.</p>
                 </figcaption>
             </figure>
 
-            <figure class="cs-piece" id="piece-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+            <figure class="cs-piece" id="store-1" role="tabpanel" aria-labelledby="stab-1" hidden>
                 <div class="cs-frame">
                     <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com/collections/legion-xiii-gc</span></div>
-                    <video data-src="images/livgolf/liv-greyson.mp4" poster="images/livgolf/liv-greyson.jpg" width="1600" height="776" muted playsinline preload="none" aria-label="Screen recording of the Legion XIII collection page"></video>
+                    <video data-src="images/livgolf/liv-greyson.mp4" poster="images/livgolf/liv-greyson.jpg" width="1600" height="776" muted playsinline preload="none" aria-label="Screen recording of the Legion XIII team page"></video>
                     <div class="cs-progress" aria-hidden="true"><span></span></div>
                 </div>
                 <figcaption>
-                    <span class="count">02 / 05</span>
-                    <h3>Legion XIII × Greyson</h3>
-                    <span class="kind">Collection page</span>
-                    <p>Legion XIII's collection page, with a custom Greyson collaboration story told through video.</p>
-                </figcaption>
-            </figure>
-
-            <figure class="cs-piece" id="piece-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-                <div class="cs-frame">
-                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
-                    <video data-src="images/livgolf/liv-riyadh.mp4" poster="images/livgolf/liv-riyadh.jpg" width="1600" height="786" muted playsinline preload="none" aria-label="Screen recording of the LIV Golf Riyadh homepage"></video>
-                    <div class="cs-progress" aria-hidden="true"><span></span></div>
-                </div>
-                <figcaption>
-                    <span class="count">03 / 05</span>
-                    <h3>LIV Golf Riyadh</h3>
-                    <span class="kind">Event homepage</span>
-                    <p>I came up with and led a homepage takeover for every event on the schedule. For the Riyadh season opener: an event hero, the team crests, the defending champions story, and shop paths for men, women and teams.</p>
-                </figcaption>
-            </figure>
-
-            <figure class="cs-piece" id="piece-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-                <div class="cs-frame">
-                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
-                    <video data-src="images/livgolf/liv-greyson-landing.mp4" poster="images/livgolf/liv-greyson-landing.jpg" width="1600" height="846" muted playsinline preload="none" aria-label="Screen recording of the LIV Golf x Greyson Clothiers page"></video>
-                    <div class="cs-progress" aria-hidden="true"><span></span></div>
-                </div>
-                <figcaption>
-                    <span class="count">04 / 05</span>
-                    <h3>LIV Golf × Greyson Clothiers</h3>
-                    <span class="kind">Partner landing page</span>
-                    <p>Landing page for Greyson's partnership with the league, introducing its kits for Legion XIII and Ripper GC through editorial photography, player quotes and the full collection.</p>
-                </figcaption>
-            </figure>
-
-            <figure class="cs-piece" id="piece-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-                <div class="cs-frame">
-                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
-                    <video data-src="images/livgolf/liv-malbon-landing.mp4" poster="images/livgolf/liv-malbon-landing.jpg" width="1600" height="846" muted playsinline preload="none" aria-label="Screen recording of the LIV Golf x Malbon page"></video>
-                    <div class="cs-progress" aria-hidden="true"><span></span></div>
-                </div>
-                <figcaption>
-                    <span class="count">05 / 05</span>
-                    <h3>LIV Golf × Malbon</h3>
-                    <span class="kind">Capsule launch</span>
-                    <p>Launch page for LIV Golf's limited-edition capsule with Malbon Golf, built around lifestyle photography, the product lineup and the story behind the collaboration.</p>
+                    <span class="count">02 / 02</span>
+                    <h3>Team pages</h3>
+                    <span class="kind">13 team shops</span>
+                    <p>I helped lead the creative direction for all 13 team pages on shop.livgolf.com. Each one was built to feel like its own standalone shop, with a distinct identity, while still fitting inside the league's store.</p>
                 </figcaption>
             </figure>
         </div>
     </section>
 
-    <!-- Team partnerships: editorial sections from collection pages -->
+    <!-- Apparel partnerships: each partner's launch page and team editorial together -->
     <section class="cs-work" id="partners" aria-labelledby="partners-title">
         <div class="cs-head">
             <div>
-                <p class="cs-kicker">Team collection pages</p>
+                <p class="cs-kicker">Launches &amp; team collections</p>
                 <h2 class="cs-title" id="partners-title">Apparel partnerships</h2>
             </div>
             <div class="cs-tabs" role="tablist" aria-label="Choose a partner">
                 <span class="cs-tabs-pill" aria-hidden="true"></span>
-                <button type="button" role="tab" id="ptab-0" aria-controls="partner-0" aria-selected="true">Reebok</button>
+                <button type="button" role="tab" id="ptab-0" aria-controls="partner-0" aria-selected="true">Malbon</button>
                 <button type="button" role="tab" id="ptab-1" aria-controls="partner-1" aria-selected="false" tabindex="-1">Greyson</button>
-                <button type="button" role="tab" id="ptab-2" aria-controls="partner-2" aria-selected="false" tabindex="-1">Swannies</button>
+                <button type="button" role="tab" id="ptab-2" aria-controls="partner-2" aria-selected="false" tabindex="-1">Reebok</button>
+                <button type="button" role="tab" id="ptab-3" aria-controls="partner-3" aria-selected="false" tabindex="-1">Swannies</button>
             </div>
         </div>
-        <p class="cs-lede">I added an editorial section to the bottom of each team's collection page to tell the story behind its apparel partner.</p>
-        <div class="cs-viewer cs-viewer--images">
+
+        <div class="cs-viewer">
             <figure class="cs-piece" id="partner-0" role="tabpanel" aria-labelledby="ptab-0">
-                <img class="cs-shot" src="images/livgolf/liv-collab-crushers.jpg" alt="Crushers GC × Reebok editorial section from the team's collection page" width="1600" height="422" decoding="async">
+                <div class="cs-frame">
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
+                    <video data-src="images/livgolf/liv-malbon-landing.mp4" poster="images/livgolf/liv-malbon-landing.jpg" width="1600" height="846" muted playsinline loop preload="none" aria-label="Screen recording of the LIV Golf x Malbon page"></video>
+                    <div class="cs-progress" aria-hidden="true"><span></span></div>
+                </div>
                 <figcaption>
-                    <span class="count">01 / 03</span>
-                    <h3>Reebok × Crushers GC</h3>
-                    <span class="kind">Team collection</span>
-                    <p>Reebok's partnership with Bryson DeChambeau's team, introduced with both crests over the team's gold-and-navy artwork.</p>
+                    <span class="count">01 / 04</span>
+                    <h3>LIV Golf × Malbon</h3>
+                    <span class="kind">Capsule launch</span>
+                    <p>Launch page for LIV Golf's limited-edition capsule with Malbon Golf, built around lifestyle photography, the product lineup and the story behind the collaboration.</p>
                 </figcaption>
             </figure>
 
             <figure class="cs-piece" id="partner-1" role="tabpanel" aria-labelledby="ptab-1" hidden>
-                <div class="cs-pair">
-                    <img class="cs-shot" src="images/livgolf/liv-collab-legion.jpg" alt="Legion XIII × Greyson editorial section from the team's collection page" width="1600" height="716" loading="lazy" decoding="async">
-                    <img class="cs-shot" src="images/livgolf/liv-collab-ripper.jpg" alt="Ripper GC × Greyson editorial section from the team's collection page" width="1600" height="986" loading="lazy" decoding="async">
+                <div class="cs-frame">
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
+                    <video data-src="images/livgolf/liv-greyson-landing.mp4" poster="images/livgolf/liv-greyson-landing.jpg" width="1600" height="846" muted playsinline loop preload="none" aria-label="Screen recording of the LIV Golf x Greyson Clothiers page"></video>
+                    <div class="cs-progress" aria-hidden="true"><span></span></div>
                 </div>
                 <figcaption>
-                    <span class="count">02 / 03</span>
-                    <h3>Greyson × Legion XIII and Ripper GC</h3>
-                    <span class="kind">Team collections</span>
-                    <p>Greyson dressed two teams: Jon Rahm's Legion XIII, set against the team's magenta graphics, and Australia's Ripper GC in maroon, each with a video alongside.</p>
+                    <span class="count">02 / 04</span>
+                    <h3>LIV Golf × Greyson Clothiers</h3>
+                    <span class="kind">Partner launch</span>
+                    <p>Landing page for Greyson's partnership with the league, introducing its kits for Legion XIII and Ripper GC through editorial photography, player quotes and the full collection.</p>
                 </figcaption>
+                <div class="cs-extra">
+                    <p class="cs-extra-label">On the team collection pages</p>
+                    <div class="cs-pair">
+                        <img class="cs-shot" src="images/livgolf/liv-collab-legion.jpg" alt="Legion XIII × Greyson editorial section from the team's collection page" width="1600" height="716" loading="lazy" decoding="async">
+                        <img class="cs-shot" src="images/livgolf/liv-collab-ripper.jpg" alt="Ripper GC × Greyson editorial section from the team's collection page" width="1600" height="986" loading="lazy" decoding="async">
+                    </div>
+                </div>
             </figure>
 
             <figure class="cs-piece" id="partner-2" role="tabpanel" aria-labelledby="ptab-2" hidden>
+                <div class="cs-frame">
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com/blogs/collaborations/crushers-gc-x-reebok</span></div>
+                    <video data-src="images/livgolf/liv-reebok.mp4" poster="images/livgolf/liv-reebok.jpg" width="1600" height="776" muted playsinline loop preload="none" aria-label="Screen recording of the Crushers GC x Reebok page"></video>
+                    <div class="cs-progress" aria-hidden="true"><span></span></div>
+                </div>
+                <figcaption>
+                    <span class="count">03 / 04</span>
+                    <h3>Crushers GC × Reebok</h3>
+                    <span class="kind">Partner launch</span>
+                    <p>Landing page for Reebok's return to golf as Bryson DeChambeau's apparel partner. Crushers GC sales did $340k in launch week alone.</p>
+                </figcaption>
+                <div class="cs-extra">
+                    <p class="cs-extra-label">On the team collection page</p>
+                    <img class="cs-shot" src="images/livgolf/liv-collab-crushers.jpg" alt="Crushers GC × Reebok editorial section from the team's collection page" width="1600" height="422" loading="lazy" decoding="async">
+                </div>
+            </figure>
+
+            <figure class="cs-piece" id="partner-3" role="tabpanel" aria-labelledby="ptab-3" hidden>
                 <img class="cs-shot" src="images/livgolf/liv-collab-rangegoats.jpg" alt="RangeGoats GC × Swannies editorial section from the team's collection page" width="1600" height="984" loading="lazy" decoding="async">
                 <figcaption>
-                    <span class="count">03 / 03</span>
+                    <span class="count">04 / 04</span>
                     <h3>Swannies × RangeGoats GC</h3>
                     <span class="kind">Team collection</span>
-                    <p>Swannies' custom apparel for the RangeGoats, leaning into the team's playful goat artwork and pink kit.</p>
+                    <p>Swannies' custom apparel for the RangeGoats, told in an editorial section on the team's collection page that leans into its playful goat artwork and pink kit.</p>
                 </figcaption>
             </figure>
         </div>
@@ -1481,146 +1492,107 @@
         }, { passive: true });
     </script>
 
-    <!-- Page viewer: one recording at a time, then on to the next -->
+    <!-- Tabbed viewers: one recording at a time -->
     <script>
     (function () {
-        var tabs = Array.prototype.slice.call(document.querySelectorAll('#pages .cs-tabs [role="tab"]'));
-        var pieces = Array.prototype.slice.call(document.querySelectorAll('#pages .cs-piece'));
-        var tablist = document.querySelector('#pages .cs-tabs');
-        var pill = document.querySelector('#pages .cs-tabs-pill');
-        var viewer = document.querySelector('#pages .cs-viewer');
-        if (!tabs.length || !pieces.length || !viewer) return;
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var inView = false;
-        var active = 0;
 
-        function vid(i) { return pieces[i].querySelector('video'); }
         function load(v) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } }
         function play(v) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
-        function movePill() {
-            var t = tabs[active];
-            pill.style.width = t.offsetWidth + 'px';
-            pill.style.transform = 'translateX(' + t.offsetLeft + 'px)';
-        }
+        // advance: move to the next tab when a recording ends
+        function viewer(root, advance) {
+            if (!root) return;
+            var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+            var pieces = Array.prototype.slice.call(root.querySelectorAll('.cs-piece'));
+            var tablist = root.querySelector('.cs-tabs');
+            var pill = root.querySelector('.cs-tabs-pill');
+            var stage = root.querySelector('.cs-viewer');
+            var inView = false;
+            var active = 0;
 
-        function sync() {
+            function vid(i) { return pieces[i].querySelector('video'); }
+
+            function movePill() {
+                var t = tabs[active];
+                pill.style.width = t.offsetWidth + 'px';
+                pill.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+            }
+
+            function sync() {
+                pieces.forEach(function (p, i) {
+                    var v = vid(i);
+                    if (!v) return;
+                    if (i === active && inView) { if (!reduce.matches) play(v); else load(v); }
+                    else if (!v.paused) v.pause();
+                });
+            }
+
+            function show(i, focusTab) {
+                if (i === active && !pieces[i].hidden) { sync(); return; }
+                var prev = vid(active);
+                if (prev && !prev.paused) prev.pause();
+                active = i;
+                tabs.forEach(function (t, j) {
+                    t.setAttribute('aria-selected', String(j === i));
+                    t.tabIndex = j === i ? 0 : -1;
+                });
+                pieces.forEach(function (p, j) {
+                    p.hidden = j !== i;
+                    p.classList.toggle('is-entering', j === i);
+                });
+                var v = vid(i);
+                try { if (v && v.readyState) v.currentTime = 0; } catch (e) {}
+                if (focusTab) tabs[i].focus();
+                tablist.scrollTo({ left: tabs[i].offsetLeft - 8, behavior: 'smooth' });
+                movePill();
+                sync();
+            }
+
+            tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+
+            tablist.addEventListener('keydown', function (e) {
+                var n = tabs.length, next = null;
+                if (e.key === 'ArrowRight') next = (active + 1) % n;
+                else if (e.key === 'ArrowLeft') next = (active - 1 + n) % n;
+                else if (e.key === 'Home') next = 0;
+                else if (e.key === 'End') next = n - 1;
+                if (next !== null) { e.preventDefault(); show(next, true); }
+            });
+
             pieces.forEach(function (p, i) {
                 var v = vid(i);
-                if (i === active && inView) { if (!reduce.matches) play(v); else load(v); }
-                else if (!v.paused) v.pause();
+                if (!v) return;
+                var bar = p.querySelector('.cs-progress span');
+                v.addEventListener('timeupdate', function () {
+                    if (v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
+                });
+                if (advance) {
+                    v.addEventListener('ended', function () {
+                        if (i === active) show((i + 1) % pieces.length);
+                    });
+                }
+                v.addEventListener('click', function () { if (v.paused) play(v); else v.pause(); });
             });
-        }
 
-        function show(i, focusTab) {
-            if (i === active && !pieces[i].hidden) { sync(); return; }
-            var prev = vid(active);
-            if (!prev.paused) prev.pause();
-            active = i;
-            tabs.forEach(function (t, j) {
-                var on = j === i;
-                t.setAttribute('aria-selected', String(on));
-                t.tabIndex = on ? 0 : -1;
-            });
-            pieces.forEach(function (p, j) {
-                p.hidden = j !== i;
-                p.classList.toggle('is-entering', j === i);
-            });
-            var v = vid(i);
-            try { if (v.readyState) v.currentTime = 0; } catch (e) {}
-            if (focusTab) tabs[i].focus();
-            tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            window.addEventListener('resize', movePill, { passive: true });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    inView = entries[0].isIntersecting;
+                    sync();
+                }, { rootMargin: '0px 0px -15% 0px' }).observe(stage);
+            } else {
+                inView = true;
+            }
+
             movePill();
             sync();
         }
 
-        tabs.forEach(function (t, i) {
-            t.addEventListener('click', function () { show(i); });
-        });
-
-        tablist.addEventListener('keydown', function (e) {
-            var n = tabs.length, next = null;
-            if (e.key === 'ArrowRight') next = (active + 1) % n;
-            else if (e.key === 'ArrowLeft') next = (active - 1 + n) % n;
-            else if (e.key === 'Home') next = 0;
-            else if (e.key === 'End') next = n - 1;
-            if (next !== null) { e.preventDefault(); show(next, true); }
-        });
-
-        pieces.forEach(function (p, i) {
-            var v = vid(i), bar = p.querySelector('.cs-progress span');
-            v.addEventListener('timeupdate', function () {
-                if (v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
-            });
-            // When a recording finishes, move on to the next page.
-            v.addEventListener('ended', function () {
-                if (i === active) show((i + 1) % pieces.length);
-            });
-            v.addEventListener('click', function () { if (v.paused) play(v); else v.pause(); });
-        });
-
-        window.addEventListener('resize', movePill, { passive: true });
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
-
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(function (entries) {
-                inView = entries[0].isIntersecting;
-                sync();
-            }, { rootMargin: '0px 0px -15% 0px' }).observe(viewer);
-        } else {
-            inView = true;
-        }
-
-        movePill();
-        sync();
-    })();
-    </script>
-
-    <!-- Partnership tabs (images only) -->
-    <script>
-    (function () {
-        var root = document.getElementById('partners');
-        if (!root) return;
-        var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-        var panels = Array.prototype.slice.call(root.querySelectorAll('.cs-piece'));
-        var tablist = root.querySelector('.cs-tabs');
-        var pill = root.querySelector('.cs-tabs-pill');
-        var active = 0;
-
-        function movePill() {
-            var t = tabs[active];
-            pill.style.width = t.offsetWidth + 'px';
-            pill.style.transform = 'translateX(' + t.offsetLeft + 'px)';
-        }
-
-        function show(i, focusTab) {
-            active = i;
-            tabs.forEach(function (t, j) {
-                t.setAttribute('aria-selected', String(j === i));
-                t.tabIndex = j === i ? 0 : -1;
-            });
-            panels.forEach(function (p, j) {
-                p.hidden = j !== i;
-                p.classList.toggle('is-entering', j === i);
-            });
-            if (focusTab) tabs[i].focus();
-            tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-            movePill();
-        }
-
-        tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
-        tablist.addEventListener('keydown', function (e) {
-            var n = tabs.length, next = null;
-            if (e.key === 'ArrowRight') next = (active + 1) % n;
-            else if (e.key === 'ArrowLeft') next = (active - 1 + n) % n;
-            else if (e.key === 'Home') next = 0;
-            else if (e.key === 'End') next = n - 1;
-            if (next !== null) { e.preventDefault(); show(next, true); }
-        });
-
-        window.addEventListener('resize', movePill, { passive: true });
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
-        movePill();
+        viewer(document.getElementById('store'), true);
+        viewer(document.getElementById('partners'), false);
     })();
     </script>
 
