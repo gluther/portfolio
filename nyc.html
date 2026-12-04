@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New York City | Photography</title>
+    <meta name="description" content="New York City photography by Grant Luther, June 2024–Present. A collection of travel, landscape and street photographs.">
+    <link rel="canonical" href="https://6rant.com/nyc">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Grant Luther">
+    <meta property="og:title" content="New York City | Photography | Grant Luther">
+    <meta property="og:description" content="New York City photography by Grant Luther, June 2024–Present. A collection of travel, landscape and street photographs.">
+    <meta property="og:url" content="https://6rant.com/nyc">
+    <meta property="og:image" content="https://6rant.com/images/nyc/nyc-1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="New York City | Photography | Grant Luther">
+    <meta name="twitter:description" content="New York City photography by Grant Luther, June 2024–Present. A collection of travel, landscape and street photographs.">
+    <meta name="twitter:image" content="https://6rant.com/images/nyc/nyc-1.jpg">
+    <title>New York City | Photography | Grant Luther</title>
     <link rel="icon" type="image/png" href="images/about/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +37,7 @@
             --col-charcoal: #2d2d2d;
             --col-graphite: #4a4a4a;
             /* Muted neutrals */
-            --col-stone: #8a8a8a;
+            --col-stone: #6b6b6b;
             --col-ash: #b5b5b5;
             /* Subtle accent - warm terracotta */
             --col-accent: #C4785A;
@@ -228,7 +240,7 @@
             border-bottom-color: var(--col-border);
         }
 
-        .collection-page footer h4 {
+        .collection-page footer .footer-title {
             color: var(--col-charcoal);
         }
 
@@ -361,7 +373,7 @@
 
 
     <nav>
-        <a href="index.html" class="logo" aria-label="Grant Luther, home">GL</a>
+        <a href="index.html" class="logo" aria-label="GL, Grant Luther home">GL</a>
         <button class="menu-toggle" aria-label="Toggle menu">
             <span></span>
             <span></span>
@@ -502,7 +514,7 @@
     <!-- Gallery -->
     <section class="collection-gallery">
         <div class="collection-grid">
-            <div class="collection-photo"><img src="images/nyc/nyc-1.jpg" alt="NYC" width="1333" height="2000"></div>
+            <div class="collection-photo"><img fetchpriority="high" src="images/nyc/nyc-1.jpg" alt="NYC" width="1333" height="2000"></div>
             <div class="collection-photo"><img src="images/nyc/nyc-2.jpg" alt="NYC" width="2000" height="1333"></div>
             <div class="collection-photo"><img src="images/nyc/nyc-3.jpg" alt="NYC" width="2000" height="1269"></div>
             <div class="collection-photo"><img src="images/nyc/nyc-4.jpg" alt="NYC" width="2000" height="1333"></div>
@@ -533,7 +545,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Navigation</h4>
+                <p class="footer-title">Navigation</p>
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="photography.html">Photography</a></li>
@@ -543,7 +555,7 @@
             </div>
             
             <div class="footer-section footer-photography">
-                <h4>Photography</h4>
+                <p class="footer-title">Photography</p>
                 <ul>
                     <li><a href="nyc.html">New York City</a></li>
                     <li><a href="san francisco.html">San Francisco</a></li>
@@ -553,7 +565,7 @@
             </div>
             
             <div class="footer-section">
-                <h4>Work</h4>
+                <p class="footer-title">Work</p>
                 <ul>
                     <li><a href="gazelle.html">Gazelle Group</a></li>
                     <li><a href="mls.html">Major League Soccer</a></li>

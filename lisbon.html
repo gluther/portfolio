@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lisbon | Photography</title>
+    <meta name="description" content="Lisbon photography by Grant Luther, September 2026. A collection of travel, landscape and street photographs.">
+    <link rel="canonical" href="https://6rant.com/lisbon">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Grant Luther">
+    <meta property="og:title" content="Lisbon | Photography | Grant Luther">
+    <meta property="og:description" content="Lisbon photography by Grant Luther, September 2026. A collection of travel, landscape and street photographs.">
+    <meta property="og:url" content="https://6rant.com/lisbon">
+    <meta property="og:image" content="https://6rant.com/images/lisbon/lisbon-24.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lisbon | Photography | Grant Luther">
+    <meta name="twitter:description" content="Lisbon photography by Grant Luther, September 2026. A collection of travel, landscape and street photographs.">
+    <meta name="twitter:image" content="https://6rant.com/images/lisbon/lisbon-24.jpg">
+    <title>Lisbon | Photography | Grant Luther</title>
     <link rel="icon" type="image/png" href="images/about/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +37,7 @@
             --col-charcoal: #2d2d2d;
             --col-graphite: #4a4a4a;
             /* Muted neutrals */
-            --col-stone: #8a8a8a;
+            --col-stone: #6b6b6b;
             --col-ash: #b5b5b5;
             /* Subtle accent - warm terracotta */
             --col-accent: #C4785A;
@@ -262,7 +274,7 @@
             border-bottom-color: var(--col-border);
         }
 
-        .collection-page footer h4 {
+        .collection-page footer .footer-title {
             color: var(--col-charcoal);
         }
 
@@ -393,7 +405,7 @@
 </head>
 <body class="collection-page">
     <nav>
-        <a href="index.html" class="logo" aria-label="Grant Luther, home">GL</a>
+        <a href="index.html" class="logo" aria-label="GL, Grant Luther home">GL</a>
         <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
         <ul class="menu">
             <li><a href="index.html">Home</a></li>
@@ -528,7 +540,7 @@
                 <video class="tile-video" muted loop playsinline preload="none" poster="images/lisbon/lisbon-video-poster.jpg" data-src="images/lisbon/lisbon-video-tile.mp4" data-full="images/lisbon/lisbon-video.mp4" width="1920" height="1080" aria-label="Lisbon trip video"></video>
                 <span class="video-badge" aria-hidden="true">▶<span class="video-badge-text">&nbsp;Play with sound</span></span>
             </div>
-            <div class="collection-photo"><img src="images/lisbon/lisbon-24.jpg" alt="Lisbon" width="2000" height="1333"></div>
+            <div class="collection-photo"><img fetchpriority="high" src="images/lisbon/lisbon-24.jpg" alt="Lisbon" width="2000" height="1333"></div>
             <div class="collection-photo"><img src="images/lisbon/lisbon-29.jpg" alt="Lisbon" width="2000" height="1333"></div>
             <div class="collection-photo"><img src="images/lisbon/lisbon-31.jpg" alt="Lisbon" width="1333" height="2000"></div>
             <div class="collection-photo"><img src="images/lisbon/lisbon-32.jpg" alt="Lisbon" width="1333" height="2000"></div>
@@ -565,9 +577,9 @@
 
     <footer>
         <div class="footer-content">
-            <div class="footer-section"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="photography.html">Photography</a></li><li><a href="design.html">Work</a></li><li><a href="about.html">About</a></li></ul></div>
-            <div class="footer-section footer-photography"><h4>Photography</h4><ul><li><a href="nyc.html">New York City</a></li><li><a href="san francisco.html">San Francisco</a></li><li><a href="colorado.html">Colorado</a></li><li><a href="singapore.html">Singapore</a></li></ul></div>
-            <div class="footer-section"><h4>Work</h4><ul><li><a href="gazelle.html">Gazelle Group</a></li><li><a href="mls.html">Major League Soccer</a></li><li><a href="independent.html">Independent Work</a></li></ul></div>
+            <div class="footer-section"><p class="footer-title">Navigation</p><ul><li><a href="index.html">Home</a></li><li><a href="photography.html">Photography</a></li><li><a href="design.html">Work</a></li><li><a href="about.html">About</a></li></ul></div>
+            <div class="footer-section footer-photography"><p class="footer-title">Photography</p><ul><li><a href="nyc.html">New York City</a></li><li><a href="san francisco.html">San Francisco</a></li><li><a href="colorado.html">Colorado</a></li><li><a href="singapore.html">Singapore</a></li></ul></div>
+            <div class="footer-section"><p class="footer-title">Work</p><ul><li><a href="gazelle.html">Gazelle Group</a></li><li><a href="mls.html">Major League Soccer</a></li><li><a href="independent.html">Independent Work</a></li></ul></div>
         </div>
         <div class="footer-bottom"><p>&copy; 2026 Grant Luther. All rights reserved.</p></div>
     </footer>

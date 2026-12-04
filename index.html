@@ -3,25 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grant Luther — Photography & Design</title>
+    <meta name="description" content="Grant Luther is a photographer and designer. Travel and landscape photography from Colorado to Singapore, plus eCommerce and brand design for LIV Golf, MLS and more.">
+    <link rel="canonical" href="https://6rant.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Grant Luther">
+    <meta property="og:title" content="Grant Luther — Photography &amp; Design">
+    <meta property="og:description" content="Grant Luther is a photographer and designer. Travel and landscape photography from Colorado to Singapore, plus eCommerce and brand design for LIV Golf, MLS and more.">
+    <meta property="og:url" content="https://6rant.com/">
+    <meta property="og:image" content="https://6rant.com/images/about/opengraph.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Grant Luther — Photography &amp; Design">
+    <meta name="twitter:description" content="Grant Luther is a photographer and designer. Travel and landscape photography from Colorado to Singapore, plus eCommerce and brand design for LIV Golf, MLS and more.">
+    <meta name="twitter:image" content="https://6rant.com/images/about/opengraph.jpg">
+    <title>Grant Luther — Photography &amp; Design</title>
     <link rel="icon" type="image/png" href="images/about/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    
-    <!-- OpenGraph Meta Tags -->
-    <meta property="og:title" content="Grant Luther - Photography & Design">
-    <meta property="og:description" content="Portfolio showcasing photography and design work by Grant Luther">
-    <meta property="og:image" content="images/about/opengraph.jpg">
-    <meta property="og:url" content="https://grantluther.com">
-    <meta property="og:type" content="website">
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Grant Luther - Photography & Design">
-    <meta name="twitter:description" content="Portfolio showcasing photography and design work by Grant Luther">
-    <meta name="twitter:image" content="images/about/opengraph.jpg">
 
     <style>
         /* =========================================
@@ -931,7 +930,7 @@
             background: var(--charcoal);
         }
 
-        .agency-home .footer-section h4 {
+        .agency-home .footer-section .footer-title {
             color: var(--cloud-dancer);
         }
 
@@ -970,7 +969,7 @@
 
 
 <nav>
-    <a href="index.html" class="logo" aria-label="Grant Luther, home">GL</a>
+    <a href="index.html" class="logo" aria-label="GL, Grant Luther home">GL</a>
     <button class="menu-toggle" aria-label="Toggle menu">
         <span></span>
         <span></span>
@@ -1128,7 +1127,7 @@
                 <div class="background-grid-item"><img src="images/hero/croatia-12.jpg" alt="" width="1000" height="586"></div>
                 <div class="background-grid-item"><img src="images/hero/nyc-11.jpg" alt="" width="1000" height="666"></div>
                 <div class="background-grid-item"><img src="images/hero/nj-9.jpg" alt="" width="1000" height="666"></div>
-                <div class="background-grid-item"><img src="images/hero/greece-12.jpg" alt="" width="1000" height="427"></div>
+                <div class="background-grid-item"><img src="images/hero/greece-12.jpg" alt="" width="1000" height="427" fetchpriority="high"></div>
                 <div class="background-grid-item"><img src="images/hero/colorado-23.jpg" alt="" width="1000" height="333"></div>
                 <div class="background-grid-item"><img src="images/hero/singapore-17.jpg" alt="" width="1000" height="666"></div>
                 <!-- Duplicate for seamless loop -->
@@ -1240,7 +1239,7 @@
         <div class="project-row">
             <a href="nyc.html" class="project-card">
                 <div class="project-media">
-                    <img src="images/nyc/nyc-11.jpg" alt="New York City" width="2000" height="1333">
+                    <img src="images/nyc/nyc-11.jpg" alt="New York City" width="2000" height="1333" loading="lazy" decoding="async">
                     <div class="project-overlay"></div>
                 </div>
                 <div class="project-info">
@@ -1357,7 +1356,7 @@
             </a>
             <a href="mls.html" class="project-card">
                 <div class="project-media">
-                    <img src="images/mls/mls-1.png" alt="Major League Soccer" width="2000" height="571" loading="lazy" decoding="async">
+                    <img src="images/mls/mls-1.webp" alt="Major League Soccer" width="2000" height="571" loading="lazy" decoding="async">
                     <div class="project-overlay"></div>
                 </div>
                 <div class="project-info">
@@ -1393,7 +1392,7 @@
 <footer>
     <div class="footer-content">
         <div class="footer-section">
-            <h4>Navigation</h4>
+            <p class="footer-title">Navigation</p>
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="photography.html">Photography</a></li>
@@ -1403,7 +1402,7 @@
         </div>
         
         <div class="footer-section footer-photography">
-            <h4>Photography</h4>
+            <p class="footer-title">Photography</p>
             <ul>
                 <li><a href="nyc.html">New York City</a></li>
                 <li><a href="colorado.html">Colorado</a></li>
@@ -1421,7 +1420,7 @@
         </div>
         
         <div class="footer-section">
-            <h4>Work</h4>
+            <p class="footer-title">Work</p>
             <ul>
                 <li><a href="summit.html">Summit Golf Brands</a></li>
                 <li><a href="livgolf.html">LIV Golf</a></li>

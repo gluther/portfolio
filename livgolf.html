@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LIV Golf | Work</title>
+    <meta name="description" content="eCommerce, web and graphic design work by Grant Luther for LIV Golf, 2024–2026.">
+    <link rel="canonical" href="https://6rant.com/livgolf">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Grant Luther">
+    <meta property="og:title" content="LIV Golf | Work | Grant Luther">
+    <meta property="og:description" content="eCommerce, web and graphic design work by Grant Luther for LIV Golf, 2024–2026.">
+    <meta property="og:url" content="https://6rant.com/livgolf">
+    <meta property="og:image" content="https://6rant.com/images/livgolf/livgolf-1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LIV Golf | Work | Grant Luther">
+    <meta name="twitter:description" content="eCommerce, web and graphic design work by Grant Luther for LIV Golf, 2024–2026.">
+    <meta name="twitter:image" content="https://6rant.com/images/livgolf/livgolf-1.jpg">
+    <title>LIV Golf | Work | Grant Luther</title>
     <link rel="icon" type="image/png" href="images/about/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +37,7 @@
             --col-charcoal: #2d2d2d;
             --col-graphite: #4a4a4a;
             /* Muted neutrals */
-            --col-stone: #8a8a8a;
+            --col-stone: #6b6b6b;
             --col-ash: #b5b5b5;
             /* Subtle accent - warm terracotta */
             --col-accent: #C4785A;
@@ -237,7 +249,7 @@
             border-bottom-color: var(--col-border);
         }
 
-        .collection-page footer h4 {
+        .collection-page footer .footer-title {
             color: var(--col-charcoal);
         }
 
@@ -798,6 +810,45 @@
             opacity: 1;
         }
 
+        /* Apparel partner icons: same 26px box and spacing as the team logos.
+           The team SVGs leave ~30% air around each mark; these files are cropped
+           tight, so padding brings the marks down to the same visual size. */
+        .cs-teams.cs-partners img {
+            box-sizing: border-box;
+            padding: 4px;
+            object-fit: contain;
+        }
+
+        /* Reebok's mark is short and wide, so it gets less padding to read at the same weight */
+        .cs-teams.cs-partners img.is-reebok { padding: 1px; }
+
+        /* Event country flags: full colour, sized like the logo marks (18px inside the 26px box) */
+        .cs-teams.cs-flags img {
+            box-sizing: border-box;
+            padding: 4px;
+            filter: none;
+            opacity: 0.9;
+        }
+
+        /* Partner tabs: icon beside the name, white on the active pill */
+        .cs-tab-icon {
+            display: inline-block;
+            width: auto;
+            height: 13px;
+            max-width: 18px;
+            margin-right: 0.5em;
+            vertical-align: -2px;
+            object-fit: contain;
+            filter: brightness(0);
+            opacity: 0.7;
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+
+        .cs-tabs button[aria-selected="true"] .cs-tab-icon {
+            filter: brightness(0) invert(1);
+            opacity: 1;
+        }
+
         /* Greyson: two teams side by side */
         .cs-pair {
             display: grid;
@@ -815,6 +866,11 @@
             .cs-pair { grid-template-columns: 1fr; gap: 0.75rem; }
             .cs-teams { margin-left: -3px; gap: 1px; }
             .cs-teams img { width: 24px; height: 24px; }
+            .cs-teams.cs-partners img { padding: 3.5px; }
+            .cs-teams.cs-partners img.is-reebok { padding: 1px; }
+            .cs-teams.cs-flags img { padding: 3.5px; }
+            .cs-tab-icon { height: 11px; max-width: 14px; margin-right: 0.3em; }
+            #partners .cs-tabs button { padding: 0.55rem 0.38rem; letter-spacing: 0.08em; }
         }
         /* Partner tab: the team editorial sits under the launch page */
         .cs-extra {
@@ -921,7 +977,7 @@
 
 
     <nav>
-        <a href="index.html" class="logo" aria-label="Grant Luther, home">GL</a>
+        <a href="index.html" class="logo" aria-label="GL, Grant Luther home">GL</a>
         <button class="menu-toggle" aria-label="Toggle menu">
             <span></span>
             <span></span>
@@ -1080,8 +1136,30 @@
                     <img src="images/livgolf/teams/torque.svg" alt="Torque GC" title="Torque GC" width="48" height="48" loading="lazy" decoding="async">
                 </span>
             </li>
-            <li><strong>26</strong><span>Global events ran</span></li>
-            <li><strong>5</strong><span>Apparel partners managed</span></li>
+            <li class="has-teams"><strong>26</strong><span>Global events ran</span>
+                <span class="cs-teams cs-flags">
+                    <img src="images/livgolf/flags/us.svg" alt="United States" title="United States" width="26" height="26" loading="lazy" decoding="async">
+                    <img src="images/livgolf/flags/au.svg" alt="Australia" title="Australia" width="26" height="26" loading="lazy" decoding="async">
+                    <img src="images/livgolf/flags/gb.svg" alt="United Kingdom" title="United Kingdom" width="26" height="26" loading="lazy" decoding="async">
+                    <img src="images/livgolf/flags/es.svg" alt="Spain" title="Spain" width="26" height="26" loading="lazy" decoding="async">
+                    <img src="images/livgolf/flags/mx.svg" alt="Mexico" title="Mexico" width="26" height="26" loading="lazy" decoding="async">
+                    <img src="images/livgolf/flags/za.svg" alt="South Africa" title="South Africa" width="26" height="26" loading="lazy" decoding="async">
+                    <img src="images/livgolf/flags/sg.svg" alt="Singapore" title="Singapore" width="26" height="26" loading="lazy" decoding="async">
+                    <img src="images/livgolf/flags/kr.svg" alt="South Korea" title="South Korea" width="26" height="26" loading="lazy" decoding="async">
+                </span>
+            </li>
+            <li class="has-teams"><strong>8</strong><span>Apparel partners managed</span>
+                <span class="cs-teams cs-partners">
+                    <img src="images/livgolf/partners/malbon.png" alt="Malbon" title="Malbon" loading="lazy" decoding="async">
+                    <img src="images/livgolf/partners/greyson.png" alt="Greyson" title="Greyson" loading="lazy" decoding="async">
+                    <img class="is-reebok" src="images/livgolf/partners/reebok.svg" alt="Reebok" title="Reebok" loading="lazy" decoding="async">
+                    <img src="images/livgolf/partners/underarmour.svg" alt="Under Armour" title="Under Armour" loading="lazy" decoding="async">
+                    <img src="images/livgolf/partners/swannies.png" alt="Swannies" title="Swannies" loading="lazy" decoding="async">
+                    <img src="images/livgolf/partners/castore.svg" alt="Castore" title="Castore" loading="lazy" decoding="async">
+                    <img src="images/livgolf/partners/primo.png" alt="Primo" title="Primo" loading="lazy" decoding="async">
+                    <img src="images/livgolf/partners/stuburt.png" alt="Stuburt" title="Stuburt" loading="lazy" decoding="async">
+                </span>
+            </li>
         </ul>
     </section>
 
@@ -1175,10 +1253,10 @@
             </div>
             <div class="cs-tabs" role="tablist" aria-label="Choose a partner">
                 <span class="cs-tabs-pill" aria-hidden="true"></span>
-                <button type="button" role="tab" id="ptab-0" aria-controls="partner-0" aria-selected="true">Malbon</button>
-                <button type="button" role="tab" id="ptab-1" aria-controls="partner-1" aria-selected="false" tabindex="-1">Greyson</button>
-                <button type="button" role="tab" id="ptab-2" aria-controls="partner-2" aria-selected="false" tabindex="-1">Reebok</button>
-                <button type="button" role="tab" id="ptab-3" aria-controls="partner-3" aria-selected="false" tabindex="-1">Swannies</button>
+                <button type="button" role="tab" id="ptab-0" aria-controls="partner-0" aria-selected="true"><img class="cs-tab-icon" src="images/livgolf/partners/malbon.png" alt="" aria-hidden="true">Malbon</button>
+                <button type="button" role="tab" id="ptab-1" aria-controls="partner-1" aria-selected="false" tabindex="-1"><img class="cs-tab-icon" src="images/livgolf/partners/greyson.png" alt="" aria-hidden="true">Greyson</button>
+                <button type="button" role="tab" id="ptab-2" aria-controls="partner-2" aria-selected="false" tabindex="-1"><img class="cs-tab-icon" src="images/livgolf/partners/reebok.svg" alt="" aria-hidden="true">Reebok</button>
+                <button type="button" role="tab" id="ptab-3" aria-controls="partner-3" aria-selected="false" tabindex="-1"><img class="cs-tab-icon" src="images/livgolf/partners/swannies.png" alt="" aria-hidden="true">Swannies</button>
             </div>
         </div>
 
@@ -1282,7 +1360,7 @@
             </div>
             
             <div class="collection-photo">
-                <img src="images/livgolf/livgolf-7.png" alt="LIV Golf Graphics 7" width="2000" height="685" loading="lazy" decoding="async">
+                <img src="images/livgolf/livgolf-7.webp" alt="LIV Golf Graphics 7" width="2000" height="685" loading="lazy" decoding="async">
             </div>
             
             <div class="collection-photo">
@@ -1314,7 +1392,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Navigation</h4>
+                <p class="footer-title">Navigation</p>
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="photography.html">Photography</a></li>
@@ -1324,7 +1402,7 @@
             </div>
             
             <div class="footer-section footer-photography">
-                <h4>Photography</h4>
+                <p class="footer-title">Photography</p>
                 <ul>
                     <li><a href="nyc.html">New York City</a></li>
                     <li><a href="san francisco.html">San Francisco</a></li>
@@ -1334,7 +1412,7 @@
             </div>
             
             <div class="footer-section">
-                <h4>Work</h4>
+                <p class="footer-title">Work</p>
                 <ul>
                     <li><a href="summit.html">Summit Golf Brands</a></li>
                     <li><a href="livgolf.html">LIV Golf</a></li>
