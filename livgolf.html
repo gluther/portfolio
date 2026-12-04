@@ -224,12 +224,6 @@
             transform: scale(1.03);
         }
 
-        /* MacBook videos section styling for light theme */
-        .collection-page .macbook-videos-section {
-            background: var(--col-cream);
-            padding: 3rem 20px;
-        }
-
         /* =========================================
            FOOTER - WARM & REFINED
            ========================================= */
@@ -379,6 +373,381 @@
                 box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
             }
         }
+
+        /* =========================================
+           CASE STUDY LAYOUT (matches summit.html)
+           ========================================= */
+
+        .cs-intro {
+            max-width: 87.5rem;
+            margin: 0 auto;
+            padding: 2.5rem 2.5rem 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .cs-intro-copy {
+            font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+            line-height: 1.5;
+            color: var(--col-charcoal);
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .cs-index {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--col-border);
+        }
+
+        .cs-index li {
+            border-bottom: 1px solid var(--col-border);
+        }
+
+        .cs-index a {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1rem 0;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--col-ink);
+            letter-spacing: -0.01em;
+            text-decoration: none;
+        }
+
+        .cs-index .idx {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--col-stone);
+            font-weight: 400;
+            min-width: 1.5rem;
+        }
+
+        .cs-index .kind {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--col-stone);
+            transition: color 0.3s ease;
+        }
+
+        .cs-index .kind span {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cs-index .kind em {
+            font-style: normal;
+        }
+
+        @media (max-width: 480px) {
+            .cs-index .kind em { display: none; }
+        }
+
+        .cs-index a:hover .kind,
+        .cs-index a:focus-visible .kind {
+            color: var(--col-ink);
+        }
+
+        .cs-index a:hover .kind span,
+        .cs-index a:focus-visible .kind span {
+            transform: translateY(2px);
+        }
+
+        /* ----- Section head (kicker + title + control) ----- */
+
+        .cs-work {
+            max-width: 87.5rem;
+            margin: 0 auto;
+            padding: 6rem 2.5rem 2rem;
+            scroll-margin-top: 4rem;
+        }
+
+        .cs-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.75rem;
+        }
+
+        .cs-kicker {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--col-stone);
+            margin: 0 0 0.6rem;
+        }
+
+        .cs-title {
+            font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+            font-weight: 600;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+            color: var(--col-ink);
+            margin: 0;
+        }
+
+        .cs-title em {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: -0.01em;
+        }
+
+        /* Segmented control */
+        .cs-tabs {
+            display: inline-flex;
+            position: relative;
+            padding: 4px;
+            border-radius: 999px;
+            background: var(--col-paper);
+            border: 1px solid var(--col-border);
+            max-width: 100%;
+        }
+
+        .cs-tabs button {
+            position: relative;
+            z-index: 1;
+            appearance: none;
+            border: 0;
+            background: transparent;
+            font: inherit;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--col-graphite);
+            padding: 0.6rem 1.15rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .cs-tabs button[aria-selected="true"] {
+            color: var(--col-warm-white);
+        }
+
+        .cs-tabs button:focus-visible {
+            outline: 2px solid var(--col-ink);
+            outline-offset: 2px;
+        }
+
+        .cs-tabs-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 0;
+            width: 0;
+            border-radius: 999px;
+            background: var(--col-ink);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ----- Viewer: one page on show at a time ----- */
+
+        .cs-piece {
+            margin: 0;
+        }
+
+        /* Keep frame + caption on one screen on wide, short displays */
+        .cs-viewer {
+            max-width: min(100%, calc((100vh - 19rem) * 2));
+            margin: 0 auto;
+        }
+
+        .cs-piece[hidden] {
+            display: none;
+        }
+
+        .cs-piece.is-entering {
+            animation: csFade 0.5s ease;
+        }
+
+        @keyframes csFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .cs-frame {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0f0f10;
+            border: 1px solid var(--col-border-dark);
+            box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.25);
+        }
+
+        .cs-chrome {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 30px;
+            padding: 0 12px;
+            background: #1c1c1e;
+        }
+
+        .cs-chrome i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #3a3a3c;
+        }
+
+        .cs-chrome span {
+            margin-left: 10px;
+            font-size: 0.65rem;
+            letter-spacing: 0.04em;
+            color: #8e8e93;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cs-frame video {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #0f0f10;
+            cursor: pointer;
+        }
+
+        .cs-progress {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .cs-progress span {
+            display: block;
+            height: 100%;
+            background: #ffffff;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s linear;
+        }
+
+        .cs-piece figcaption {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            gap: 0.4rem 1.5rem;
+            align-items: baseline;
+            margin-top: 1.25rem;
+        }
+
+        .cs-piece .count {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--col-stone);
+        }
+
+        .cs-piece h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--col-ink);
+        }
+
+        .cs-piece .kind {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--col-stone);
+        }
+
+        .cs-piece figcaption p {
+            grid-column: 2 / 4;
+            margin: 0;
+            max-width: 46rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--col-graphite);
+        }
+
+        /* Gallery header sits in the same column as everything above */
+        .cs-gallery-head {
+            max-width: 1500px;
+            margin: 0 auto 1.75rem;
+        }
+
+        .collection-page .collection-gallery {
+            padding-top: 4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .cs-intro {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cs-intro {
+                padding: 1.75rem 1.5rem 0;
+            }
+
+            .cs-work {
+                padding: 4rem 1.25rem 1rem;
+            }
+
+            .cs-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.25rem;
+            }
+
+            .cs-tabs {
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+
+            .cs-tabs::-webkit-scrollbar { display: none; }
+
+            .cs-tabs button {
+                padding: 0.55rem 0.8rem;
+                letter-spacing: 0.12em;
+                font-size: 0.66rem;
+            }
+
+            .cs-frame { border-radius: 8px; }
+            .cs-chrome { height: 22px; padding: 0 9px; gap: 5px; }
+            .cs-chrome i { width: 7px; height: 7px; }
+            .cs-chrome span { display: none; }
+
+            .cs-piece figcaption {
+                grid-template-columns: auto minmax(0, 1fr);
+            }
+
+            .cs-piece .kind {
+                grid-column: 2;
+            }
+
+            .cs-piece figcaption p {
+                grid-column: 1 / -1;
+            }
+
+            .collection-page .collection-gallery {
+                padding-top: 3rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cs-tabs-pill { transition: none; }
+            .cs-piece.is-entering { animation: none; }
+        }
     </style>
 </head>
 <body class="collection-page">
@@ -518,114 +887,106 @@
                 <span class="word"><span class="word-inner">Golf</span></span>
             </h1>
             <div class="collection-meta-row">
-                <p class="collection-date">2024 — Present</p>
-                <p class="collection-count"><strong id="design-count">0</strong> designs</p>
+                <p class="collection-date">2024 — 2026</p>
+                <p class="collection-count"><strong>4</strong> pages <span aria-hidden="true">·</span> <strong>13</strong> graphics</p>
             </div>
         </div>
     </section>
 
-    <!-- Description -->
-    <div class="collection-description">
-        <p>Front-end design work I have made for LIV Golf, featuring video content and creative assets that live on shop.livgolf.com.</p>
-    </div>
+    <!-- Intro -->
+    <section class="cs-intro">
+        <p class="cs-intro-copy">Front-end design for shop.livgolf.com, LIV Golf's official store: collaboration launches, event homepages and seasonal campaigns, plus the graphics that ran across them.</p>
+        <ol class="cs-index">
+            <li><a href="#pages" data-piece="0"><span class="idx">01</span>Crushers GC × Reebok<span class="kind"><em>Collab page</em><span aria-hidden="true">↓</span></span></a></li>
+            <li><a href="#pages" data-piece="1"><span class="idx">02</span>Legion XIII × Greyson<span class="kind"><em>Collection page</em><span aria-hidden="true">↓</span></span></a></li>
+            <li><a href="#pages" data-piece="2"><span class="idx">03</span>LIV Golf Riyadh<span class="kind"><em>Event homepage</em><span aria-hidden="true">↓</span></span></a></li>
+            <li><a href="#pages" data-piece="3"><span class="idx">04</span>Gift Guide 2025<span class="kind"><em>Holiday campaign</em><span aria-hidden="true">↓</span></span></a></li>
+        </ol>
+    </section>
 
-    <!-- MacBook Pro Hardware Mockup and Videos Grid -->
-    <section class="macbook-videos-section">
-        <!-- Left Column: Reebok Video (First - Autoplay) -->
-        <div class="macbook-mockup-wrapper">
-            <div class="macbook-mockup">
-                <div class="macbook-screen">
-                    <div class="macbook-screen-bezel">
-                        <video src="images/livgolf/reebok ecom page kapture.mp4#t=0.001" muted loop playsinline autoplay preload="metadata" poster=""></video>
-                        <div class="video-progress-container">
-                            <div class="video-progress-bar"></div>
-                        </div>
-                        <button class="video-play-button" aria-label="Play video">
-                            <svg class="play-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8 5v14l11-7z" fill="currentColor"/>
-                            </svg>
-                            <svg class="pause-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" fill="currentColor"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <div class="macbook-base"></div>
+    <!-- Pages: one at a time -->
+    <section class="cs-work" id="pages" aria-labelledby="pages-title">
+        <div class="cs-head">
+            <div>
+                <p class="cs-kicker">shop.livgolf.com</p>
+                <h2 class="cs-title" id="pages-title">Selected <em>pages</em></h2>
+            </div>
+            <div class="cs-tabs" role="tablist" aria-label="Choose a page">
+                <span class="cs-tabs-pill" aria-hidden="true"></span>
+                <button type="button" role="tab" id="tab-0" aria-controls="piece-0" aria-selected="true">Reebok</button>
+                <button type="button" role="tab" id="tab-1" aria-controls="piece-1" aria-selected="false" tabindex="-1">Greyson</button>
+                <button type="button" role="tab" id="tab-2" aria-controls="piece-2" aria-selected="false" tabindex="-1">Riyadh</button>
+                <button type="button" role="tab" id="tab-3" aria-controls="piece-3" aria-selected="false" tabindex="-1">Gift Guide</button>
             </div>
         </div>
-        
-        <!-- Right Column: Greyson Video (Manual) -->
-        <div class="macbook-mockup-wrapper">
-            <div class="macbook-mockup">
-                <div class="macbook-screen">
-                    <div class="macbook-screen-bezel">
-                        <video data-src="images/livgolf/greyson x legion collection.mp4#t=0.001" muted loop playsinline preload="metadata" poster=""></video>
-                        <div class="video-progress-container">
-                            <div class="video-progress-bar"></div>
-                        </div>
-                        <button class="video-play-button manual-play-button" aria-label="Play video">
-                            <svg class="play-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8 5v14l11-7z" fill="currentColor"/>
-                            </svg>
-                            <svg class="pause-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" fill="currentColor"/>
-                            </svg>
-                        </button>
-                    </div>
+
+        <div class="cs-viewer">
+            <figure class="cs-piece" id="piece-0" role="tabpanel" aria-labelledby="tab-0">
+                <div class="cs-frame">
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com/blogs/collaborations/crushers-gc-x-reebok</span></div>
+                    <video data-src="images/livgolf/liv-reebok.mp4" poster="images/livgolf/liv-reebok.jpg" width="1600" height="776" muted playsinline preload="none" aria-label="Screen recording of the Crushers GC x Reebok page"></video>
+                    <div class="cs-progress" aria-hidden="true"><span></span></div>
                 </div>
-                <div class="macbook-base"></div>
-            </div>
-        </div>
-        
-        <!-- Third Column: Riyadh Homepage Video (Manual) -->
-        <div class="macbook-mockup-wrapper">
-            <div class="macbook-mockup">
-                <div class="macbook-screen">
-                    <div class="macbook-screen-bezel">
-                        <video data-src="images/livgolf/riyadh homepage.mp4#t=0.001" muted loop playsinline preload="metadata" poster=""></video>
-                        <div class="video-progress-container">
-                            <div class="video-progress-bar"></div>
-                        </div>
-                        <button class="video-play-button manual-play-button" aria-label="Play video">
-                            <svg class="play-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8 5v14l11-7z" fill="currentColor"/>
-                            </svg>
-                            <svg class="pause-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" fill="currentColor"/>
-                            </svg>
-                        </button>
-                    </div>
+                <figcaption>
+                    <span class="count">01 / 04</span>
+                    <h3>Crushers GC × Reebok</h3>
+                    <span class="kind">Collab page</span>
+                    <p>Landing page for Reebok's return to golf as Crushers GC's apparel partner: a Bryson DeChambeau hero, the full product drop, and a shop-the-look module.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="cs-piece" id="piece-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+                <div class="cs-frame">
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com/collections/legion-xiii-gc</span></div>
+                    <video data-src="images/livgolf/liv-greyson.mp4" poster="images/livgolf/liv-greyson.jpg" width="1600" height="776" muted playsinline preload="none" aria-label="Screen recording of the Legion XIII collection page"></video>
+                    <div class="cs-progress" aria-hidden="true"><span></span></div>
                 </div>
-                <div class="macbook-base"></div>
-            </div>
-        </div>
-        
-        <!-- Fourth Column: Gift Guide Video (Manual) -->
-        <div class="macbook-mockup-wrapper">
-            <div class="macbook-mockup">
-                <div class="macbook-screen">
-                    <div class="macbook-screen-bezel">
-                        <video data-src="images/livgolf/gift guide video.mp4#t=0.001" muted loop playsinline preload="metadata" poster=""></video>
-                        <div class="video-progress-container">
-                            <div class="video-progress-bar"></div>
-                        </div>
-                        <button class="video-play-button manual-play-button" aria-label="Play video">
-                            <svg class="play-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8 5v14l11-7z" fill="currentColor"/>
-                            </svg>
-                            <svg class="pause-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" fill="currentColor"/>
-                            </svg>
-                        </button>
-                    </div>
+                <figcaption>
+                    <span class="count">02 / 04</span>
+                    <h3>Legion XIII × Greyson</h3>
+                    <span class="kind">Collection page</span>
+                    <p>Team collection page in Legion XIII's colors, with the official merch up top and a Greyson collaboration story told through video.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="cs-piece" id="piece-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+                <div class="cs-frame">
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
+                    <video data-src="images/livgolf/liv-riyadh.mp4" poster="images/livgolf/liv-riyadh.jpg" width="1600" height="786" muted playsinline preload="none" aria-label="Screen recording of the LIV Golf Riyadh homepage"></video>
+                    <div class="cs-progress" aria-hidden="true"><span></span></div>
                 </div>
-                <div class="macbook-base"></div>
-            </div>
+                <figcaption>
+                    <span class="count">03 / 04</span>
+                    <h3>LIV Golf Riyadh</h3>
+                    <span class="kind">Event homepage</span>
+                    <p>Homepage takeover for the Riyadh season opener: event hero, a row of team crests, the defending champions story, and men's, women's and team shop paths.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="cs-piece" id="piece-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+                <div class="cs-frame">
+                    <div class="cs-chrome" aria-hidden="true"><i></i><i></i><i></i><span>shop.livgolf.com</span></div>
+                    <video data-src="images/livgolf/liv-giftguide.mp4" poster="images/livgolf/liv-giftguide.jpg" width="1600" height="844" muted playsinline preload="none" aria-label="Screen recording of the LIV Golf 2025 gift guide"></video>
+                    <div class="cs-progress" aria-hidden="true"><span></span></div>
+                </div>
+                <figcaption>
+                    <span class="count">04 / 04</span>
+                    <h3>Gift Guide 2025</h3>
+                    <span class="kind">Holiday campaign</span>
+                    <p>Holiday gift guide with quick paths for him, for her and under $50, broken up by product spotlights and lifestyle photography.</p>
+                </figcaption>
+            </figure>
         </div>
     </section>
-    
+
     <!-- Gallery -->
-    <section class="collection-gallery">
+    <section class="collection-gallery" aria-labelledby="graphics-title">
+        <div class="cs-head cs-gallery-head">
+            <div>
+                <p class="cs-kicker">Creative</p>
+                <h2 class="cs-title" id="graphics-title">Graphics</h2>
+            </div>
+        </div>
         <div class="collection-grid">
             <div class="collection-photo">
                 <img src="images/livgolf/livgolf-1.jpg" alt="LIV Golf Graphics 1" width="2000" height="1451" loading="lazy" decoding="async">
@@ -914,374 +1275,6 @@
     })();
 </script>
 
-<script>
-    // Optimized Video Controls with Lazy Loading, Poster Generation, and Smart Playback
-    document.addEventListener('DOMContentLoaded', function() {
-        const videoBezels = document.querySelectorAll('.macbook-screen-bezel');
-        let allVideos = [];
-        
-        // Function to generate poster image from first frame
-        function generatePoster(video) {
-            return new Promise((resolve) => {
-                if (video.poster && video.poster !== '' && !video.poster.startsWith('data:')) {
-                    // Already has a poster (not a data URL we generated)
-                    resolve(video.poster);
-                    return;
-                }
-                
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                
-                function captureFrame() {
-                    try {
-                        // Store original currentTime
-                        const wasPlaying = !video.paused;
-                        if (wasPlaying) {
-                            video.pause();
-                        }
-                        
-                        // Seek to first frame
-                        video.currentTime = 0.1;
-                        
-                        video.addEventListener('seeked', function onSeeked() {
-                            try {
-                                // Ensure video dimensions are available
-                                if (video.videoWidth === 0 || video.videoHeight === 0) {
-                                    // Wait a bit more for dimensions
-                                    setTimeout(() => {
-                                        if (video.videoWidth > 0 && video.videoHeight > 0) {
-                                            canvas.width = video.videoWidth;
-                                            canvas.height = video.videoHeight;
-                                            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                                            const posterDataUrl = canvas.toDataURL('image/jpeg', 0.95);
-                                            video.setAttribute('poster', posterDataUrl);
-                                            video.poster = posterDataUrl;
-                                            resolve(posterDataUrl);
-                                        } else {
-                                            resolve(null);
-                                        }
-                                    }, 100);
-                                    return;
-                                }
-                                
-                                canvas.width = video.videoWidth;
-                                canvas.height = video.videoHeight;
-                                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                                const posterDataUrl = canvas.toDataURL('image/jpeg', 0.95);
-                                
-                                // Set poster attribute (this is what browsers use to display)
-                                // iOS requires the poster attribute to be explicitly set
-                                video.setAttribute('poster', posterDataUrl);
-                                video.poster = posterDataUrl;
-                                
-                                // Reset to beginning to show poster
-                                video.currentTime = 0;
-                                
-                                resolve(posterDataUrl);
-                            } catch (error) {
-                                console.log('Poster generation failed:', error);
-                                resolve(null);
-                            }
-                        }, { once: true });
-                    } catch (error) {
-                        console.log('Poster generation failed:', error);
-                        resolve(null);
-                    }
-                }
-                
-                // Wait for video to have enough data to capture frame
-                if (video.readyState >= 2) {
-                    // Video has frame data
-                    captureFrame();
-                } else if (video.readyState >= 1) {
-                    // Video has metadata, wait for frame data
-                    video.addEventListener('loadeddata', captureFrame, { once: true });
-                } else {
-                    // Wait for metadata first, then frame data
-                    video.addEventListener('loadedmetadata', () => {
-                        video.addEventListener('loadeddata', captureFrame, { once: true });
-                    }, { once: true });
-                }
-            });
-        }
-        
-        // Function to lazy load video source
-        function loadVideoSource(video) {
-            const dataSrc = video.getAttribute('data-src');
-            if (dataSrc && !video.src) {
-                // Ensure URL has #t=0.001 fragment for iOS compatibility
-                let videoSrc = dataSrc;
-                if (!videoSrc.includes('#t=')) {
-                    videoSrc += '#t=0.001';
-                }
-                video.src = videoSrc;
-                video.removeAttribute('data-src');
-                // Ensure preload and poster are set
-                video.setAttribute('preload', 'metadata');
-                if (!video.getAttribute('poster')) {
-                    video.setAttribute('poster', '');
-                }
-                return true;
-            }
-            return false;
-        }
-        
-        // Load ALL video sources immediately to capture first frame for thumbnails
-        // This ensures all videos show a thumbnail instead of black screens
-        // Manual videos use preload="metadata" so they only load the first frame, not the full video
-        videoBezels.forEach((bezel, index) => {
-            const video = bezel.querySelector('video');
-            if (!video) return;
-            
-            // Load video source if it has data-src (for manual videos)
-            if (video.hasAttribute('data-src')) {
-                loadVideoSource(video);
-            }
-            
-            // Generate poster from first frame once video data is loaded
-            // This happens for all videos (both autoplay and manual)
-            const setupPoster = () => {
-                generatePoster(video).then((posterUrl) => {
-                    if (posterUrl) {
-                        // Ensure poster attribute is set (critical for iOS)
-                        video.setAttribute('poster', posterUrl);
-                        video.poster = posterUrl;
-                        
-                        if (video.paused) {
-                            // Ensure video is at the beginning to show poster
-                            video.currentTime = 0;
-                        }
-                    }
-                });
-            };
-            
-            // Wait for video to load enough data to capture frame
-            // Use loadedmetadata for iOS compatibility
-            if (video.readyState >= 2) {
-                // Video already has frame data
-                setupPoster();
-            } else {
-                // Wait for loadeddata event (when first frame is available)
-                // Also listen for loadedmetadata for iOS
-                const setupPosterOnce = () => {
-                    setupPoster();
-                };
-                video.addEventListener('loadeddata', setupPosterOnce, { once: true });
-                video.addEventListener('loadedmetadata', () => {
-                    // On iOS, sometimes loadeddata doesn't fire, so try after metadata loads
-                    setTimeout(() => {
-                        if (video.readyState >= 2 && !video.poster) {
-                            setupPosterOnce();
-                        }
-                    }, 100);
-                }, { once: true });
-            }
-        });
-        
-        // Intersection Observer for lazy loading full video (but first frame already loaded)
-        const lazyLoadObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const bezel = entry.target;
-                    const video = bezel.querySelector('video');
-                    
-                    if (!video) return;
-                    
-                    // Video source is already loaded, just ensure poster is set
-                    if (!video.hasAttribute('data-src') && !video.poster) {
-                        video.addEventListener('loadedmetadata', () => {
-                            generatePoster(video).then(() => {
-                                video.currentTime = 0;
-                            });
-                        }, { once: true });
-                    }
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-        
-        // Intersection Observer for first video autoplay (only for first video)
-        const autoplayObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                const bezel = entry.target;
-                const video = bezel.querySelector('video');
-                
-                if (!video || video.hasAttribute('data-src')) return; // Skip manual videos
-                
-                if (entry.isIntersecting) {
-                    // First video is 50%+ visible, try to play
-                    const playPromise = video.play();
-                    
-                    if (playPromise !== undefined) {
-                        playPromise
-                            .then(() => {
-                                // Autoplay started successfully
-                            })
-                            .catch(error => {
-                                console.log('Video autoplay prevented:', error);
-                            });
-                    }
-                } else {
-                    // First video is less than 50% visible, pause it
-                    video.pause();
-                }
-            });
-        }, {
-            threshold: 0.5 // 50% visibility required for autoplay
-        });
-        
-        // Initialize each video component
-        videoBezels.forEach((bezel, index) => {
-            const video = bezel.querySelector('video');
-            const button = bezel.querySelector('.video-play-button');
-            const progressBar = bezel.querySelector('.video-progress-bar');
-            
-            if (!video) return;
-            
-            // Store reference to all videos for pause-others logic
-            allVideos.push(video);
-            
-            // Ensure video has required attributes for iOS compatibility
-            video.setAttribute('muted', '');
-            video.setAttribute('loop', '');
-            video.setAttribute('playsinline', '');
-            video.setAttribute('preload', 'metadata');
-            
-            // Ensure poster attribute exists (will be populated by generatePoster)
-            if (!video.getAttribute('poster')) {
-                video.setAttribute('poster', '');
-            }
-            
-            // Ensure src URL has #t=0.001 fragment for iOS (if not already present)
-            if (video.src && !video.src.includes('#t=')) {
-                video.src = video.src + '#t=0.001';
-            }
-            
-            // First video: observe for autoplay
-            if (index === 0) {
-                autoplayObserver.observe(bezel);
-            } else {
-                // Manual videos: ensure they start paused and show poster
-                video.pause();
-                video.currentTime = 0;
-            }
-            
-            // Ensure paused videos show the poster (first frame)
-            video.addEventListener('pause', () => {
-                // Reset to first frame so poster displays
-                if (video.poster) {
-                    video.currentTime = 0;
-                }
-            });
-            
-            // Progress bar update handler
-            video.addEventListener('timeupdate', () => {
-                if (progressBar && video.duration) {
-                    const progress = (video.currentTime / video.duration) * 100;
-                    progressBar.style.width = progress + '%';
-                }
-            });
-            
-            // Click handler for play/pause button
-            if (button) {
-                button.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    
-                    // Pause all other videos
-                    allVideos.forEach(v => {
-                        if (v !== video && !v.paused) {
-                            v.pause();
-                            const otherButton = v.closest('.macbook-screen-bezel')?.querySelector('.video-play-button');
-                            if (otherButton) {
-                                otherButton.classList.remove('playing');
-                            }
-                        }
-                    });
-                    
-                    if (video.paused) {
-                        // Video source should already be loaded (for thumbnail)
-                        // Just play the video
-                        const playPromise = video.play();
-                        if (playPromise !== undefined) {
-                            playPromise
-                                .then(() => {
-                                    if (button) button.classList.add('playing');
-                                })
-                                .catch(error => {
-                                    console.log('Video play prevented:', error);
-                                    if (button) button.classList.remove('playing');
-                                });
-                        }
-                    } else {
-                        video.pause();
-                        // Reset to first frame to show thumbnail
-                        video.currentTime = 0;
-                        if (button) button.classList.remove('playing');
-                    }
-                });
-            }
-            
-            // Mobile: Tap video to show pause button temporarily
-            let tapTimeout;
-            if (button) {
-                video.addEventListener('click', (e) => {
-                    // Don't interfere with button clicks
-                    if (e.target === button || button.contains(e.target)) {
-                        return;
-                    }
-                    
-                    // On mobile, show button when tapping video while playing
-                    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
-                        if (!video.paused) {
-                            // Video is playing, show button temporarily
-                            button.classList.add('force-show');
-                            
-                            // Auto-hide after 3 seconds
-                            clearTimeout(tapTimeout);
-                            tapTimeout = setTimeout(() => {
-                                button.classList.remove('force-show');
-                            }, 3000);
-                        }
-                    }
-                });
-            }
-            
-            // Update button state and video class based on video playback
-            video.addEventListener('play', () => {
-                video.classList.add('playing');
-                if (button) {
-                    button.classList.add('playing');
-                    // Remove force-show on mobile when playing starts
-                    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
-                        button.classList.remove('force-show');
-                    }
-                }
-            });
-            
-            video.addEventListener('pause', () => {
-                video.classList.remove('playing');
-                if (button) {
-                    button.classList.remove('playing');
-                    button.classList.remove('force-show'); // Remove force-show when paused
-                }
-                // Reset to first frame to show thumbnail when paused
-                if (video.poster) {
-                    video.currentTime = 0;
-                }
-            });
-            
-            // Initialize progress bar when metadata is loaded
-            video.addEventListener('loadedmetadata', () => {
-                if (progressBar && video.duration) {
-                    const progress = (video.currentTime / video.duration) * 100;
-                    progressBar.style.width = progress + '%';
-                }
-            });
-        });
-    });
-</script>
 
 
     <!-- Scroll Animations -->
@@ -1306,15 +1299,104 @@
         }, { passive: true });
     </script>
 
-    <!-- Update Design Count -->
+    <!-- Page viewer: one recording at a time, then on to the next -->
     <script>
-        // Count all designs: 4 videos + 13 images = 17 total
-        const videoCount = document.querySelectorAll('.macbook-screen-bezel video').length;
-        const imageCount = document.querySelectorAll('.collection-photo img').length;
-        const totalDesigns = videoCount + imageCount;
-        
-        const designCountEl = document.getElementById('design-count');
-        if (designCountEl) designCountEl.textContent = totalDesigns;
+    (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.cs-tabs [role="tab"]'));
+        var pieces = Array.prototype.slice.call(document.querySelectorAll('.cs-piece'));
+        var tablist = document.querySelector('.cs-tabs');
+        var pill = document.querySelector('.cs-tabs-pill');
+        var viewer = document.querySelector('.cs-viewer');
+        if (!tabs.length || !pieces.length || !viewer) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var inView = false;
+        var active = 0;
+
+        function vid(i) { return pieces[i].querySelector('video'); }
+        function load(v) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } }
+        function play(v) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+        function movePill() {
+            var t = tabs[active];
+            pill.style.width = t.offsetWidth + 'px';
+            pill.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+        }
+
+        function sync() {
+            pieces.forEach(function (p, i) {
+                var v = vid(i);
+                if (i === active && inView) { if (!reduce.matches) play(v); else load(v); }
+                else if (!v.paused) v.pause();
+            });
+        }
+
+        function show(i, focusTab) {
+            if (i === active && !pieces[i].hidden) { sync(); return; }
+            var prev = vid(active);
+            if (!prev.paused) prev.pause();
+            active = i;
+            tabs.forEach(function (t, j) {
+                var on = j === i;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+            });
+            pieces.forEach(function (p, j) {
+                p.hidden = j !== i;
+                p.classList.toggle('is-entering', j === i);
+            });
+            var v = vid(i);
+            try { if (v.readyState) v.currentTime = 0; } catch (e) {}
+            if (focusTab) tabs[i].focus();
+            tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            movePill();
+            sync();
+        }
+
+        tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { show(i); });
+        });
+
+        tablist.addEventListener('keydown', function (e) {
+            var n = tabs.length, next = null;
+            if (e.key === 'ArrowRight') next = (active + 1) % n;
+            else if (e.key === 'ArrowLeft') next = (active - 1 + n) % n;
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = n - 1;
+            if (next !== null) { e.preventDefault(); show(next, true); }
+        });
+
+        pieces.forEach(function (p, i) {
+            var v = vid(i), bar = p.querySelector('.cs-progress span');
+            v.addEventListener('timeupdate', function () {
+                if (v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
+            });
+            // When a recording finishes, move on to the next page.
+            v.addEventListener('ended', function () {
+                if (i === active) show((i + 1) % pieces.length);
+            });
+            v.addEventListener('click', function () { if (v.paused) play(v); else v.pause(); });
+        });
+
+        // The list in the intro jumps to that page in the viewer.
+        Array.prototype.forEach.call(document.querySelectorAll('.cs-index a[data-piece]'), function (a) {
+            a.addEventListener('click', function () { show(Number(a.dataset.piece)); });
+        });
+
+        window.addEventListener('resize', movePill, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                inView = entries[0].isIntersecting;
+                sync();
+            }, { rootMargin: '0px 0px -15% 0px' }).observe(viewer);
+        } else {
+            inView = true;
+        }
+
+        movePill();
+        sync();
+    })();
     </script>
 
 <script src="gallery-rows.js"></script>
