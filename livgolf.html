@@ -396,70 +396,69 @@
             letter-spacing: -0.01em;
         }
 
-        .cs-index {
+        /* Key numbers beside the intro */
+        .cs-stats {
             list-style: none;
             margin: 0;
             padding: 0;
             border-top: 1px solid var(--col-border);
         }
 
-        .cs-index li {
+        .cs-stats li {
+            display: flex;
+            align-items: baseline;
+            gap: 1.25rem;
+            padding: 0.9rem 0;
             border-bottom: 1px solid var(--col-border);
         }
 
-        .cs-index a {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-            padding: 1rem 0;
-            font-size: 1.05rem;
+        .cs-stats strong {
+            min-width: 2.75rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            color: var(--col-ink);
+        }
+
+        .cs-stats span {
+            font-size: 1rem;
+            color: var(--col-graphite);
+        }
+
+        /* What I did: two rows of three */
+        .cs-role {
+            list-style: none;
+            margin: 0;
+            padding: 2rem 0 0;
+            border-top: 1px solid var(--col-border);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2.5rem 3rem;
+        }
+
+        .cs-role h3 {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
             font-weight: 500;
             color: var(--col-ink);
-            letter-spacing: -0.01em;
-            text-decoration: none;
+            margin: 0 0 0.6rem;
         }
 
-        .cs-index .idx {
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
-            color: var(--col-stone);
-            font-weight: 400;
-            min-width: 1.5rem;
+        .cs-role p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--col-graphite);
         }
 
-        .cs-index .kind {
-            margin-left: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.72rem;
-            font-weight: 400;
-            letter-spacing: 0.04em;
-            color: var(--col-stone);
-            transition: color 0.3s ease;
+        @media (max-width: 1024px) {
+            .cs-role { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
-        .cs-index .kind span {
-            display: inline-block;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .cs-index .kind em {
-            font-style: normal;
-        }
-
-        @media (max-width: 480px) {
-            .cs-index .kind em { display: none; }
-        }
-
-        .cs-index a:hover .kind,
-        .cs-index a:focus-visible .kind {
-            color: var(--col-ink);
-        }
-
-        .cs-index a:hover .kind span,
-        .cs-index a:focus-visible .kind span {
-            transform: translateY(2px);
+        @media (max-width: 640px) {
+            .cs-role { grid-template-columns: 1fr; gap: 1.5rem; }
         }
 
         /* ----- Section head (kicker + title + control) ----- */
@@ -495,13 +494,6 @@
             line-height: 1.05;
             color: var(--col-ink);
             margin: 0;
-        }
-
-        .cs-title em {
-            font-family: 'Instrument Serif', serif;
-            font-weight: 400;
-            font-style: italic;
-            letter-spacing: -0.01em;
         }
 
         /* Segmented control */
@@ -895,13 +887,48 @@
 
     <!-- Intro -->
     <section class="cs-intro">
-        <p class="cs-intro-copy">Front-end design for shop.livgolf.com, LIV Golf's official store: collaboration launches, event homepages and seasonal campaigns, plus the graphics that ran across them.</p>
-        <ol class="cs-index">
-            <li><a href="#pages" data-piece="0"><span class="idx">01</span>Crushers GC × Reebok<span class="kind"><em>Collab page</em><span aria-hidden="true">↓</span></span></a></li>
-            <li><a href="#pages" data-piece="1"><span class="idx">02</span>Legion XIII × Greyson<span class="kind"><em>Collection page</em><span aria-hidden="true">↓</span></span></a></li>
-            <li><a href="#pages" data-piece="2"><span class="idx">03</span>LIV Golf Riyadh<span class="kind"><em>Event homepage</em><span aria-hidden="true">↓</span></span></a></li>
-            <li><a href="#pages" data-piece="3"><span class="idx">04</span>Gift Guide 2025<span class="kind"><em>Holiday campaign</em><span aria-hidden="true">↓</span></span></a></li>
-        </ol>
+        <p class="cs-intro-copy">At LIV Golf I ran retail and eCommerce across the league's teams: the go-between for all 13 on merchandise, the manager of their apparel partnerships, and the designer and Shopify developer behind shop.livgolf.com.</p>
+        <ul class="cs-stats">
+            <li><strong>13</strong><span>Teams supported</span></li>
+            <li><strong>14</strong><span>Global events stocked</span></li>
+            <li><strong>5</strong><span>Apparel partners managed</span></li>
+        </ul>
+    </section>
+
+    <!-- What I did -->
+    <section class="cs-work" aria-labelledby="role-title">
+        <div class="cs-head">
+            <div>
+                <p class="cs-kicker">The role</p>
+                <h2 class="cs-title" id="role-title">What I did</h2>
+            </div>
+        </div>
+        <ul class="cs-role">
+            <li>
+                <h3>Team retail lead</h3>
+                <p>Primary retail contact for all 13 teams, keeping team and league brands aligned on everything fans could buy.</p>
+            </li>
+            <li>
+                <h3>Apparel partnerships</h3>
+                <p>Managed team deals with Reebok, Greyson, Under Armour, Castore and Swannies, curating a distinct collection for each team.</p>
+            </li>
+            <li>
+                <h3>Crushers GC × Reebok</h3>
+                <p>Led the launch, working directly with Bryson DeChambeau's team on promotion and inventory for the online store and live events.</p>
+            </li>
+            <li>
+                <h3>Events &amp; merchandising</h3>
+                <p>Ran stock and merchandising end to end for 14 global events and the eCommerce store.</p>
+            </li>
+            <li>
+                <h3>Shopify front end</h3>
+                <p>Built custom team landing pages and tuned the shopping experience for fans in markets around the world.</p>
+            </li>
+            <li>
+                <h3>Design</h3>
+                <p>Website banners, product mockups and retail artwork in Photoshop and Illustrator.</p>
+            </li>
+        </ul>
     </section>
 
     <!-- Pages: one at a time -->
@@ -909,7 +936,7 @@
         <div class="cs-head">
             <div>
                 <p class="cs-kicker">shop.livgolf.com</p>
-                <h2 class="cs-title" id="pages-title">Selected <em>pages</em></h2>
+                <h2 class="cs-title" id="pages-title">Selected pages</h2>
             </div>
             <div class="cs-tabs" role="tablist" aria-label="Choose a page">
                 <span class="cs-tabs-pill" aria-hidden="true"></span>
@@ -1375,11 +1402,6 @@
                 if (i === active) show((i + 1) % pieces.length);
             });
             v.addEventListener('click', function () { if (v.paused) play(v); else v.pause(); });
-        });
-
-        // The list in the intro jumps to that page in the viewer.
-        Array.prototype.forEach.call(document.querySelectorAll('.cs-index a[data-piece]'), function (a) {
-            a.addEventListener('click', function () { show(Number(a.dataset.piece)); });
         });
 
         window.addEventListener('resize', movePill, { passive: true });
