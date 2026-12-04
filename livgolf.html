@@ -85,7 +85,7 @@
 
         .collection-hero {
             position: relative;
-            padding: 7rem 0 0;
+            padding: 2.5rem 0 0;
             background: var(--col-cream);
         }
 
@@ -280,7 +280,7 @@
 
         @media (max-width: 768px) {
             .collection-hero {
-                padding: 6rem 0 0;
+                padding: 2rem 0 0;
             }
 
             .collection-header {
@@ -334,7 +334,7 @@
 
         @media (max-width: 480px) {
             .collection-hero {
-                padding: 5.25rem 0 0;
+                padding: 1.75rem 0 0;
             }
 
             .collection-header {
@@ -769,6 +769,51 @@
         @media (max-width: 768px) {
             .cs-shot { border-radius: 8px; }
         }
+
+        /* Team logos beside "Teams supported": one ink color to match the page */
+        .cs-stats li.has-teams {
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .cs-teams {
+            flex-basis: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 0.35rem 0 0 calc(2.75rem + 1.25rem - 4px);
+        }
+
+        .cs-teams img {
+            width: 30px;
+            height: 30px;
+            filter: brightness(0);
+            opacity: 0.78;
+            transition: opacity 0.2s ease;
+        }
+
+        .cs-teams img:hover {
+            opacity: 1;
+        }
+
+        /* Greyson: two teams side by side */
+        .cs-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .cs-pair .cs-shot {
+            max-height: none;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .cs-pair { grid-template-columns: 1fr; gap: 0.75rem; }
+            .cs-teams { padding-left: 0; gap: 1px; }
+            .cs-teams img { width: 24px; height: 24px; }
+        }
     </style>
 </head>
 <body class="collection-page">
@@ -918,7 +963,23 @@
     <section class="cs-intro">
         <p class="cs-intro-copy">At LIV Golf I ran retail and eCommerce across the league's teams: the go-between for all 13 on merchandise, the manager of their apparel partnerships, and part of the team that built and optimized shop.livgolf.com.</p>
         <ul class="cs-stats">
-            <li><strong>13</strong><span>Teams supported</span></li>
+            <li class="has-teams"><strong>13</strong><span>Teams supported</span>
+                <span class="cs-teams">
+                    <img src="images/livgolf/teams/4aces.svg" alt="4Aces GC" title="4Aces GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/cleeks.svg" alt="Cleeks GC" title="Cleeks GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/crushers.svg" alt="Crushers GC" title="Crushers GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/fireballs.svg" alt="Fireballs GC" title="Fireballs GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/hyflyers.svg" alt="HyFlyers GC" title="HyFlyers GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/ironheads.svg" alt="Iron Heads GC" title="Iron Heads GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/legion.svg" alt="Legion XIII" title="Legion XIII" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/majesticks.svg" alt="Majesticks GC" title="Majesticks GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/rangegoats.svg" alt="RangeGoats GC" title="RangeGoats GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/ripper.svg" alt="Ripper GC" title="Ripper GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/smash.svg" alt="Smash GC" title="Smash GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/stinger.svg" alt="Stinger GC" title="Stinger GC" width="48" height="48" loading="lazy" decoding="async">
+                    <img src="images/livgolf/teams/torque.svg" alt="Torque GC" title="Torque GC" width="48" height="48" loading="lazy" decoding="async">
+                </span>
+            </li>
             <li><strong>26</strong><span>Global events helped run</span></li>
             <li><strong>5</strong><span>Apparel partners managed</span></li>
         </ul>
@@ -1042,12 +1103,11 @@
                 <p class="cs-kicker">Team collection pages</p>
                 <h2 class="cs-title" id="partners-title">Apparel partnerships</h2>
             </div>
-            <div class="cs-tabs" role="tablist" aria-label="Choose a partnership">
+            <div class="cs-tabs" role="tablist" aria-label="Choose a partner">
                 <span class="cs-tabs-pill" aria-hidden="true"></span>
-                <button type="button" role="tab" id="ptab-0" aria-controls="partner-0" aria-selected="true">Crushers</button>
-                <button type="button" role="tab" id="ptab-1" aria-controls="partner-1" aria-selected="false" tabindex="-1">Legion</button>
-                <button type="button" role="tab" id="ptab-2" aria-controls="partner-2" aria-selected="false" tabindex="-1">RangeGoats</button>
-                <button type="button" role="tab" id="ptab-3" aria-controls="partner-3" aria-selected="false" tabindex="-1">Ripper</button>
+                <button type="button" role="tab" id="ptab-0" aria-controls="partner-0" aria-selected="true">Reebok</button>
+                <button type="button" role="tab" id="ptab-1" aria-controls="partner-1" aria-selected="false" tabindex="-1">Greyson</button>
+                <button type="button" role="tab" id="ptab-2" aria-controls="partner-2" aria-selected="false" tabindex="-1">Swannies</button>
             </div>
         </div>
         <p class="cs-lede">I added an editorial section to the bottom of each team's collection page to tell the story behind its apparel partner.</p>
@@ -1055,37 +1115,33 @@
             <figure class="cs-piece" id="partner-0" role="tabpanel" aria-labelledby="ptab-0">
                 <img class="cs-shot" src="images/livgolf/liv-collab-crushers.jpg" alt="Crushers GC × Reebok editorial section from the team's collection page" width="1600" height="422" decoding="async">
                 <figcaption>
-                    <span class="count">01 / 04</span>
-                    <h3>Crushers GC × Reebok</h3>
+                    <span class="count">01 / 03</span>
+                    <h3>Reebok × Crushers GC</h3>
                     <span class="kind">Team collection</span>
                     <p>Reebok's partnership with Bryson DeChambeau's team, introduced with both crests over the team's gold-and-navy artwork.</p>
                 </figcaption>
             </figure>
+
             <figure class="cs-piece" id="partner-1" role="tabpanel" aria-labelledby="ptab-1" hidden>
-                <img class="cs-shot" src="images/livgolf/liv-collab-legion.jpg" alt="Legion XIII × Greyson editorial section from the team's collection page" width="1600" height="716" loading="lazy" decoding="async">
+                <div class="cs-pair">
+                    <img class="cs-shot" src="images/livgolf/liv-collab-legion.jpg" alt="Legion XIII × Greyson editorial section from the team's collection page" width="1600" height="716" loading="lazy" decoding="async">
+                    <img class="cs-shot" src="images/livgolf/liv-collab-ripper.jpg" alt="Ripper GC × Greyson editorial section from the team's collection page" width="1600" height="986" loading="lazy" decoding="async">
+                </div>
                 <figcaption>
-                    <span class="count">02 / 04</span>
-                    <h3>Legion XIII × Greyson</h3>
-                    <span class="kind">Team collection</span>
-                    <p>Greyson's collection for Jon Rahm's team, set against Legion XIII's magenta brand graphics with a swing video alongside.</p>
+                    <span class="count">02 / 03</span>
+                    <h3>Greyson × Legion XIII and Ripper GC</h3>
+                    <span class="kind">Team collections</span>
+                    <p>Greyson dressed two teams: Jon Rahm's Legion XIII, set against the team's magenta graphics, and Australia's Ripper GC in maroon, each with a video alongside.</p>
                 </figcaption>
             </figure>
+
             <figure class="cs-piece" id="partner-2" role="tabpanel" aria-labelledby="ptab-2" hidden>
                 <img class="cs-shot" src="images/livgolf/liv-collab-rangegoats.jpg" alt="RangeGoats GC × Swannies editorial section from the team's collection page" width="1600" height="984" loading="lazy" decoding="async">
                 <figcaption>
-                    <span class="count">03 / 04</span>
-                    <h3>RangeGoats GC × Swannies</h3>
+                    <span class="count">03 / 03</span>
+                    <h3>Swannies × RangeGoats GC</h3>
                     <span class="kind">Team collection</span>
                     <p>Swannies' custom apparel for the RangeGoats, leaning into the team's playful goat artwork and pink kit.</p>
-                </figcaption>
-            </figure>
-            <figure class="cs-piece" id="partner-3" role="tabpanel" aria-labelledby="ptab-3" hidden>
-                <img class="cs-shot" src="images/livgolf/liv-collab-ripper.jpg" alt="Ripper GC × Greyson editorial section from the team's collection page" width="1600" height="986" loading="lazy" decoding="async">
-                <figcaption>
-                    <span class="count">04 / 04</span>
-                    <h3>Ripper GC × Greyson</h3>
-                    <span class="kind">Team collection</span>
-                    <p>Greyson's collection for the Australian team, in Ripper's maroon with a lifestyle video of the players.</p>
                 </figcaption>
             </figure>
         </div>
