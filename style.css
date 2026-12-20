@@ -1020,8 +1020,17 @@ nav > * {
 
 /* Photography dropdown - two columns for sections */
 /* Last nav item before About, so open it right-aligned to stay on screen */
+/* Both desktop dropdowns open right-aligned to their nav item: the nav sits
+   on the right edge, so opening leftward is the only direction that always
+   stays on screen. max-width is a hard stop for narrow desktop windows. */
+.menu li .has-dropdown + .dropdown {
+    left: auto;
+    right: 0;
+    max-width: calc(100vw - 32px);
+}
+
 .menu li a[href*="photography"].has-dropdown + .dropdown {
-    min-width: 420px; /* Wider to accommodate two columns */
+    min-width: min(420px, calc(100vw - 32px)); /* Wider to accommodate two columns */
     left: auto;
     right: 0;
     grid-template-columns: 1fr 1fr; /* Two equal columns */
