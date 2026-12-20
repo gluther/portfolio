@@ -10,11 +10,13 @@
     <meta property="og:title" content="Grant Luther — Photography &amp; Design">
     <meta property="og:description" content="Grant Luther is a photographer and designer. Travel and landscape photography from Colorado to Singapore, plus eCommerce and brand design for LIV Golf, MLS and more.">
     <meta property="og:url" content="https://6rant.com/">
-    <meta property="og:image" content="https://6rant.com/images/about/opengraph.jpg">
+    <meta property="og:image" content="https://6rant.com/images/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Grant Luther — Photography &amp; Design">
     <meta name="twitter:description" content="Grant Luther is a photographer and designer. Travel and landscape photography from Colorado to Singapore, plus eCommerce and brand design for LIV Golf, MLS and more.">
-    <meta name="twitter:image" content="https://6rant.com/images/about/opengraph.jpg">
+    <meta name="twitter:image" content="https://6rant.com/images/og/home.jpg">
     <title>Grant Luther — Photography &amp; Design</title>
     <link rel="icon" type="image/png" href="images/about/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +45,8 @@
         .agency-home .hero-section {
             height: 100vh;
             min-height: 100vh;
+            height: 100svh;
+            min-height: 100svh;
             background: var(--charcoal);
             position: relative;
             overflow: hidden;
@@ -136,8 +140,8 @@
             width: 100%;
             height: 100%;
             background: 
-                radial-gradient(ellipse 100% 45% at center top, rgba(26, 26, 26, 0.85) 0%, transparent 45%),
-                radial-gradient(ellipse 100% 45% at center bottom, rgba(26, 26, 26, 0.85) 0%, transparent 45%);
+                radial-gradient(ellipse 100% 45% at center top, rgba(26, 26, 26, 0.85) 0%, rgba(26, 26, 26, 0.63) 8.5%, rgba(26, 26, 26, 0.46) 15.3%, rgba(26, 26, 26, 0.32) 21%, rgba(26, 26, 26, 0.17) 29%, rgba(26, 26, 26, 0.07) 36%, rgba(26, 26, 26, 0.02) 41%, rgba(26, 26, 26, 0) 45%),
+                radial-gradient(ellipse 100% 45% at center bottom, rgba(26, 26, 26, 0.85) 0%, rgba(26, 26, 26, 0.63) 8.5%, rgba(26, 26, 26, 0.46) 15.3%, rgba(26, 26, 26, 0.32) 21%, rgba(26, 26, 26, 0.17) 29%, rgba(26, 26, 26, 0.07) 36%, rgba(26, 26, 26, 0.02) 41%, rgba(26, 26, 26, 0) 45%);
             pointer-events: none;
             z-index: 1;
         }
@@ -471,9 +475,9 @@
             overflow: hidden;
             background: var(--paper-white);
             box-shadow: 
-                0 2px 4px rgba(0, 0, 0, 0.02),
-                0 8px 16px rgba(0, 0, 0, 0.04),
-                0 16px 32px rgba(0, 0, 0, 0.04);
+                0 2px 4px rgba(58, 48, 30, 0.03),
+                0 8px 16px rgba(58, 48, 30, 0.05),
+                0 16px 32px rgba(58, 48, 30, 0.05);
             cursor: pointer;
             text-decoration: none;
             display: flex;
@@ -495,9 +499,9 @@
         .project-card:hover {
             transform: translateY(-8px);
             box-shadow: 
-                0 8px 16px rgba(0, 0, 0, 0.04),
-                0 20px 40px rgba(0, 0, 0, 0.08),
-                0 32px 64px rgba(0, 0, 0, 0.06);
+                0 8px 16px rgba(58, 48, 30, 0.05),
+                0 20px 40px rgba(58, 48, 30, 0.1),
+                0 32px 64px rgba(58, 48, 30, 0.07);
         }
 
         .project-media {
@@ -523,7 +527,8 @@
         .project-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+            /* eased stops so the scrim has no visible start line */
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.02) 57%, rgba(0, 0, 0, 0.06) 63.5%, rgba(0, 0, 0, 0.1) 67.5%, rgba(0, 0, 0, 0.19) 76.5%, rgba(0, 0, 0, 0.27) 83%, rgba(0, 0, 0, 0.37) 90.5%, rgba(0, 0, 0, 0.5) 100%);
             opacity: 0;
             transition: opacity 0.4s ease;
         }
@@ -979,6 +984,17 @@
         <li><a href="index.html">Home</a></li>
         
         <li>
+            <a href="design.html" class="has-dropdown">Work</a>
+            <ul class="dropdown">
+                <li><a href="summit.html">Summit Golf Brands</a></li>
+                <li><a href="livgolf.html">LIV Golf</a></li>
+                <li><a href="gazelle.html">Gazelle Group</a></li>
+                <li><a href="mls.html">Major League Soccer</a></li>
+                <li><a href="independent.html">Independent Work</a></li>
+            </ul>
+        </li>
+
+        <li>
             <a href="photography.html" class="has-dropdown">Photography</a>
             <ul class="dropdown">
                 <li class="dropdown-section-header">USA</li>
@@ -996,17 +1012,6 @@
                 <li><a href="spain.html">Spain</a></li>
                 <li><a href="lisbon.html">Lisbon</a></li>
                 <li><a href="ecuador.html">Ecuador</a></li>
-            </ul>
-        </li>
-
-        <li>
-            <a href="design.html" class="has-dropdown">Work</a>
-            <ul class="dropdown">
-                <li><a href="summit.html">Summit Golf Brands</a></li>
-                <li><a href="livgolf.html">LIV Golf</a></li>
-                <li><a href="gazelle.html">Gazelle Group</a></li>
-                <li><a href="mls.html">Major League Soccer</a></li>
-                <li><a href="independent.html">Independent Work</a></li>
             </ul>
         </li>
 
@@ -1044,6 +1049,16 @@
     <ul>
         <li><a href="index.html">Home</a></li>
         <li>
+            <div class="mobile-dropdown-toggle">Work</div>
+            <ul class="mobile-dropdown">
+                <li><a href="summit.html">Summit Golf Brands</a></li>
+                <li><a href="livgolf.html">LIV Golf</a></li>
+                <li><a href="gazelle.html">Gazelle Group</a></li>
+                <li><a href="mls.html">Major League Soccer</a></li>
+                <li><a href="independent.html">Independent Work</a></li>
+            </ul>
+        </li>
+        <li>
             <div class="mobile-dropdown-toggle">Photography</div>
             <ul class="mobile-dropdown">
                 <li class="dropdown-section-header">USA</li>
@@ -1060,16 +1075,6 @@
                 <li><a href="spain.html">Spain</a></li>
                 <li><a href="lisbon.html">Lisbon</a></li>
                 <li><a href="ecuador.html">Ecuador</a></li>
-            </ul>
-        </li>
-        <li>
-            <div class="mobile-dropdown-toggle">Work</div>
-            <ul class="mobile-dropdown">
-                <li><a href="summit.html">Summit Golf Brands</a></li>
-                <li><a href="livgolf.html">LIV Golf</a></li>
-                <li><a href="gazelle.html">Gazelle Group</a></li>
-                <li><a href="mls.html">Major League Soccer</a></li>
-                <li><a href="independent.html">Independent Work</a></li>
             </ul>
         </li>
         <li><a href="about.html">About</a></li>

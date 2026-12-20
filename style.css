@@ -942,7 +942,10 @@ nav > * {
 
 .nav-social {
     margin-left: 1rem;
-    padding-bottom: 0 !important;
+    /* Same 3px top / 10px bottom padding as the text items (.menu li),
+       so the icons centre on the same line as the nav titles. The negative
+       margin cancels the extra height so the nav bar doesn't grow. */
+    margin-block: -5px;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -1016,8 +1019,11 @@ nav > * {
 }
 
 /* Photography dropdown - two columns for sections */
+/* Last nav item before About, so open it right-aligned to stay on screen */
 .menu li a[href*="photography"].has-dropdown + .dropdown {
     min-width: 420px; /* Wider to accommodate two columns */
+    left: auto;
+    right: 0;
     grid-template-columns: 1fr 1fr; /* Two equal columns */
     grid-auto-flow: row;
 }
@@ -1078,7 +1084,7 @@ nav > * {
     padding: 10px 20px;
     color: #555;
     font-size: 1rem;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
     text-transform: none;
     position: relative;
 }
@@ -1086,7 +1092,6 @@ nav > * {
 .dropdown a:hover {
     background-color: rgba(0, 78, 137, 0.08);
     color: var(--color-primary);
-    padding-left: 24px; /* Slight indent on hover */
 }
 
 .dropdown a::before {
@@ -1106,12 +1111,7 @@ nav > * {
     background-color: var(--color-primary);
 }
 
-/* Work dropdown: last nav item before About, so open it right-aligned
-   and keep each project name on one line */
-.menu li a[href*="design"].has-dropdown + .dropdown {
-    left: auto;
-    right: 0;
-}
+/* Work dropdown: keep each project name on one line */
 
 .menu li a[href*="design"].has-dropdown + .dropdown a {
     white-space: nowrap;
@@ -1480,6 +1480,7 @@ img {
 /* 1. HERO SECTION - REVAMPED */
 .hero-section {
     height: 100vh;
+    height: 100svh; /* small-viewport height: no jump when mobile address bars show/hide */
     width: 100%;
     background-color: #0a0b10; /* Deep midnight navy - atmospheric off-black */
     display: flex;
@@ -3385,7 +3386,7 @@ footer {
     font-size: 1.1rem;
     line-height: 1.8;
     color: #444;
-    font-weight: 300;
+    font-weight: 400; /* 300 was too thin for body copy at this size */
 }
 
 .about-skills {
@@ -3769,6 +3770,7 @@ footer {
     .about-tagline {
         font-size: 1.1rem;
         line-height: 1.55;
+        font-weight: 400; /* light 300 is too thin once it drops under 18px */
     }
 
 
@@ -3896,6 +3898,8 @@ footer {
         background-position: center center;
         min-height: 100vh;
         height: 100vh;
+        min-height: 100svh;
+        height: 100svh;
     }
 }
 /* =========================================
@@ -4320,5 +4324,28 @@ footer {
     .macbook-base::before {
         width: 100px;
         height: 2px;
+    }
+}
+/* =========================================
+   ACCESSIBILITY: FOCUS RING + REDUCED MOTION
+   ========================================= */
+
+/* Visible keyboard focus everywhere. currentColor keeps it on-palette:
+   off-white over the dark hero, near-black on the light pages. */
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Users who ask for less motion get the end state of every reveal
+   and a still hero mosaic instead of the 180s marquee. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
     }
 }
